@@ -4,6 +4,7 @@
 #include "fake_loader.h"
 #include "loader_client.h"
 #include "loader_images.h"
+#include "sct3258_boot_slot.h"
 #include "update_files.h"
 #include "zlib_crc.h"
 
@@ -223,4 +224,54 @@ TEST_CASE("loader images: checks and the first-install image")
     REQUIRE(rig.settle().outcome == Outcome::StartImage);
     CHECK(rig.state().a.state == SlotState::Confirmed);
     CHECK(rig.state().a.crc == dmmCrc32(app));
+}
+
+TEST_CASE("loader images: a slot image whose boot slot is filled after the build")
+{
+    // An empty boot slot in the app's body, as a build without the boot
+    // program leaves it.
+    QByteArray app = slotImage(180 * 1024, 7, "0.25.0");
+    constexpr qsizetype SlotAt = 64 * 1024;
+    QByteArray slot("DMM-SCT3258-BOOT");
+    for (const quint32 field : {1u, 2048u, 0u, 0u}) {
+        QByteArray le(4, '\0');
+        qToLittleEndian(field, le.data());
+        slot += le;
+    }
+    slot += QByteArray(2048, '\0');
+    app.replace(SlotAt, slot.size(), slot);
+    REQUIRE(scanBootSlot(app).state == BootSlotScan::State::Empty);
+
+    QByteArray program(2048, '\0');
+    for (qsizetype i = 0; i < program.size(); ++i) {
+        program[i] = static_cast<char>(i * 7 + 3);
+    }
+    QByteArray filled = app;
+    REQUIRE(fillBootSlot(filled, program).isEmpty());
+    CHECK(checkSlotImage(filled).isEmpty());
+    CHECK(filled.size() == app.size());
+    CHECK(readImageInfo(filled)->end == readImageInfo(app)->end);
+
+    // The install image carries the filled slot, and the loader adopts the
+    // app with the CRC of the bytes it holds.
+    QByteArray stub = toBytes(boot_test::makeImage(BootLayout{{layout::StubBase, layout::SlotAEnd}, layout::BootLayout.slotB,
+                                                       {layout::RecordBase, layout::RecordBase + SectorBytes}, layout::BootLayout.ram,
+                                                       layout::ImageInfoOffset},
+        1024, 8, "stub"));
+    qToLittleEndian<quint32>(3, stub.data() + layout::ImageInfoOffset + 4);
+    QByteArray loader = toBytes(boot_test::makeImage(BootLayout{{layout::LoaderBase, layout::LoaderEnd}, layout::BootLayout.slotB,
+                                                         {layout::RecordBase, layout::RecordBase + SectorBytes}, layout::BootLayout.ram,
+                                                         layout::ImageInfoOffset},
+        12 * 1024, 9, "loader"));
+    qToLittleEndian<quint32>(2, loader.data() + layout::ImageInfoOffset + 4);
+    const QByteArray install = makeLoaderInstallImage(stub, filled, loader);
+    const BootSlotScan scan = scanBootSlot(install);
+    CHECK(scan.state == BootSlotScan::State::Filled);
+    CHECK(scan.offset == layout::SlotABase - layout::StubBase + SlotAt);
+
+    boot_test::Rig rig(layout::BootLayout, layout::FlashBase, layout::FlashEnd - layout::FlashBase);
+    std::memcpy(rig.raw.at(layout::StubBase), install.constData(), static_cast<std::size_t>(install.size()));
+    REQUIRE(rig.settle().outcome == Outcome::StartImage);
+    CHECK(rig.state().a.state == SlotState::Confirmed);
+    CHECK(rig.state().a.crc == dmmCrc32(filled));
 }

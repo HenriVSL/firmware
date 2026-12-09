@@ -176,6 +176,11 @@ holds `deltamm_loader_slot.bin` (the app for slot A), `dmm_stub.bin` and
 `dmm_loader.bin`. The build fails when the stub passes 4 KB, the loader
 32 KB or the app slot B's 456 KB.
 
+Without `DMM_STOCK_FIRMWARE` the app's SCT3258 boot slot stays empty
+(`docs/sct3258-boot-slot.md`): `prepare --loader` fills it from the
+factory file, `dmm-radio fill-boot` fills a slot image for `update`, and
+`update` warns about an empty one.
+
 ## First installation
 
 ```sh

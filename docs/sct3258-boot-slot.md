@@ -29,9 +29,10 @@ only when the length equals the capacity and the CRC matches; otherwise
 it reports that the image has no boot program.
 
 `drivers/baseband/include/dmm/drivers/baseband/sct3258_boot_slot.h`
-defines the layout. The board's linker script keeps the slot in its own
-input section (`.sct3258_boot_slot`), and the firmware reads it through a
-compiler barrier, so a slot changed after linking is read as stored.
+defines the layout. The board's linker scripts keep the slot in its own
+input section (`.sct3258_boot_slot`, in the sections every image shares),
+and the firmware reads it through a compiler barrier, so a slot changed
+after linking is read as stored.
 
 ## Filling the slot
 
@@ -41,9 +42,10 @@ compiler barrier, so a slot changed after linking is read as stored.
   (`cmake/BasebandBootBlob.cmake`). Without the option the slot stays
   empty.
 - After the build: `dmm-radio fill-boot <image.bin> <factory .CDD>
-  <output.bin>` does the same checks and fills an empty slot.
-  `dmm-radio prepare` fills an empty slot from the factory file it is
-  given.
+  <output.bin>` does the same checks and fills an empty slot, in a plain
+  image (`deltamm.bin`) or a slot image for DeltaMM's loader
+  (`deltamm_loader_slot.bin`). `dmm-radio prepare`, also with
+  `--loader`, fills an empty slot from the factory file it is given.
 
 A tool that fills the slot refuses an image without the marker or with
 it more than once, a slot that is cut off, a version other than 1, a
@@ -51,4 +53,10 @@ capacity other than 2048, a slot that is already filled or otherwise not
 empty, and a factory file it does not know or whose program does not
 match.
 
-`dmm-radio flash` warns before sending an image whose slot is empty.
+`dmm-radio flash` and `dmm-radio update` warn before sending an image
+whose slot is empty.
+
+Only the app carries the slot; the loader and its stub do not. Nothing
+else in the image depends on the slot's bytes: the image info block holds
+no CRC, and the CRC the loader keeps for an image is computed from its
+bytes when it is uploaded or first adopted.

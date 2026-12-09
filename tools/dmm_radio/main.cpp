@@ -345,8 +345,9 @@ int commandFillBoot(const QStringList &args)
 }
 
 // The first-install image from a DMM_LOADER build folder: stub, app and
-// loader in one image for the radio's update mode.
-bool readLoaderInstallImage(const QString &folder, QByteArray &image)
+// loader in one image for the radio's update mode. An empty boot slot in
+// the app is filled from the factory .CDD @p factory.
+bool readLoaderInstallImage(const QString &folder, const QByteArray &factory, QByteArray &image)
 {
     const QDir dir(folder);
     QByteArray stub;
@@ -362,6 +363,9 @@ bool readLoaderInstallImage(const QString &folder, QByteArray &image)
             err() << "Error: " << problem << "." << Qt::endl;
             return false;
         }
+    }
+    if (!fillEmptyBootSlot(app, factory)) {
+        return false;
     }
     image = makeLoaderInstallImage(stub, app, loader);
     out() << "Stub:     " << stub.size() << " bytes" << Qt::endl;
@@ -386,8 +390,7 @@ int commandPrepare(const QStringList &args, const QString &radioId, const QStrin
     }
 
     UpdateFiles stock;
-    QByteArray image;
-    if (!readUpdateFiles(stockPath, stock) || !(withLoader ? readLoaderInstallImage(imagePath, image) : readFile(imagePath, image))) {
+    if (!readUpdateFiles(stockPath, stock)) {
         return 2;
     }
     QString problem = checkStockFiles(stock);
@@ -395,12 +398,16 @@ int commandPrepare(const QStringList &args, const QString &radioId, const QStrin
         err() << "Error: factory firmware files: " << problem << "." << Qt::endl;
         return 2;
     }
+    QByteArray image;
+    if (!(withLoader ? readLoaderInstallImage(imagePath, stock.image, image) : readFile(imagePath, image))) {
+        return 2;
+    }
     problem = checkImage(image);
     if (!problem.isEmpty()) {
         err() << "Error: " << problem << "." << Qt::endl;
         return 2;
     }
-    if (!fillEmptyBootSlot(image, stock.image)) {
+    if (!withLoader && !fillEmptyBootSlot(image, stock.image)) {
         return 2;
     }
 
@@ -700,6 +707,7 @@ int commandUpdate(const QStringList &args, const QString &portRequest, const QSt
         err() << "Error: " << problem << "." << Qt::endl;
         return 2;
     }
+    warnIfBootSlotUnusable(image);
     if (!backupCheckPasses(radioId, root)) {
         return 1;
     }
@@ -1132,7 +1140,7 @@ int main(int argc, char *argv[])
         "  prepare --loader <build folder> <factory .CDD> <folder>\n"
         "                        make the set that installs DeltaMM's loader\n"
         "  fill-boot <image.bin> <factory .CDD> <output.bin>\n"
-        "                        fill the image's SCT3258 boot slot\n"
+        "                        fill the SCT3258 boot slot of a plain or slot image\n"
         "On a radio in update mode (red LED blinking):\n"
         "  flash <.CDD file> [--wait <s>]\n"
         "                        send a firmware set (.CDD, .spi, .CDI); --wait\n"
