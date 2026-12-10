@@ -177,6 +177,25 @@ struct Gps
     /// Enabled, but switched off between fixes to save power.
     bool asleep;
 };
+/// The system task applied a new rate correction to the clock.
+struct ClockRate
+{
+};
+/// The clock calibration's progress and outcome.
+struct ClockCalibration
+{
+    enum class State : std::uint8_t
+    {
+        Running,
+        Done,
+        TooFewFixes,
+        Stopped,
+        GpsOff,
+    };
+    State state;
+    std::uint8_t minutesDone;
+    std::uint8_t minutes;
+};
 
 /// Whether a queued packet went out, or was given up.
 struct Packet
@@ -206,7 +225,7 @@ struct AprsProblem
 };
 
 using Message = std::variant<Backlight, BacklightTime, ShowTestPattern, ShowLog, ShowKeyTest, ToggleView, PanelPower, Keys, KeyEvent, EncoderClicks,
-    EncoderRaw, Volume, Battery, SwitchingOff, Transmitting, Receiving, DmrCall, Roaming, ShowStandby, SetKeyLock, BatterySave, SetAutoRoaming, MicrophoneGain, KeyLockSettings, FrequencyOffset, KeyLockReport, SelectChannel, SettingsReport, Notice, Gps, Packet, AprsProblem, AprsHeard, SetMode>;
+    EncoderRaw, Volume, Battery, SwitchingOff, Transmitting, Receiving, DmrCall, Roaming, ShowStandby, SetKeyLock, BatterySave, SetAutoRoaming, MicrophoneGain, KeyLockSettings, FrequencyOffset, KeyLockReport, SelectChannel, SettingsReport, Notice, Gps, ClockRate, ClockCalibration, Packet, AprsProblem, AprsHeard, SetMode>;
 
 /// Starts the ui task, which owns @p display.
 /// @p input (may be nullptr) gives the key labels; @p settingsStore (may

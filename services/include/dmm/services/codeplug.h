@@ -135,6 +135,8 @@ struct RadioPreferences
     DedicatedMode mode = DedicatedMode::Off;
     /// The speaker opens for packets in APRS mode.
     bool aprsAudible = false;
+    /// The clock shows UTC rather than local time.
+    bool clockUtc = false;
 };
 
 /// One repeater of a roaming zone.

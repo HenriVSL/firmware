@@ -55,6 +55,13 @@ struct ChipCommand
     lib::StaticString<64> text;
 };
 
+/// Measures the clock's rate against GPS time for @p minutes, keeping the
+/// receiver on, then corrects the rate; 0 stops a run. Needs the GPS on.
+struct CalibrateClock
+{
+    std::uint8_t minutes;
+};
+
 /// A made-up fix at the given position, shared as if the receiver had
 /// sent it (console test).
 struct Fake
@@ -63,7 +70,7 @@ struct Fake
     std::int32_t longitudeE7;
 };
 
-using Message = std::variant<Power, PowerSave, Need, Report, Raw, Systems, ChipCommand, Fake>;
+using Message = std::variant<Power, PowerSave, Need, Report, Raw, Systems, ChipCommand, CalibrateClock, Fake>;
 
 /// Starts the gps task, which owns @p port. The receiver stays off until
 /// a Power message.

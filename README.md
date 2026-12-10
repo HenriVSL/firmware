@@ -78,7 +78,12 @@ it sleeps.
 
 **Clock.** The radio's real-time clock keeps UTC while the radio is off; a
 GPS fix corrects it. The home screen shows the local time from the
-codeplug's time zone.
+codeplug's time zone, or UTC as `HH:MMZ` (Menu > Settings > Clock >
+Shown as). Menu > Settings > Clock > Calibrate measures the clock against
+GPS time for 30 or 60 minutes and corrects its rate, so it keeps time
+between fixes and while the radio is off. The receiver's timing wanders
+by a few milliseconds, so a 30-minute run gets the rate to within about
+5 ppm (0.4 s a day); a 60-minute run does better.
 
 **APRS.** Position beacons from the GPS, with the codeplug's APRS
 callsign, path, symbol, comment, frequency and power, at the codeplug's
@@ -222,12 +227,13 @@ send, stations heard) and Display (brightness, light time, help text).
 Settings holds the setup in groups: Home screen (a preset, or what each
 row shows, and what Up and Down do), Audio (DMR and FM microphone gain),
 Radio (frequency offset), Keys (what the lock covers, auto lock), Battery
-(battery save), Clock (time zone) and APRS (send power, packets on the
-speaker). Tools opens the activity pages and the log and shows the
-version; debug builds also have the key test there (built in any build
-with `-DDMM_KEY_TEST=ON`). The panel under the list says what the chosen
-row does (Display > Help text Off hides it). Menu opens a group or a
-row's value screen, and a digit from 1 to 9 opens the row at that place.
+(battery save), Clock (time zone, local time or UTC, calibration) and
+APRS (send power, packets on the speaker). Tools opens the activity pages
+and the log and shows the version; debug builds also have the key test
+there (built in any build with `-DDMM_KEY_TEST=ON`). The panel under the
+list says what the chosen row does (Display > Help text Off hides it).
+Menu opens a group or a row's value screen, and a digit from 1 to 9
+opens the row at that place.
 On a value screen the squelch, squelch type, brightness and time zone
 take effect as soon as they are chosen; Menu keeps the value, Exit puts
 back the one in use before. Exit goes back one level, onto the row it
@@ -237,8 +243,10 @@ Choosing GPS > Status opens the GPS screen, and Exit or Menu goes back to
 the list. The console's `gps raw on`
 logs every sentence the receiver sends; `gps query`, `gps restart` and
 `gps send` talk to the receiver itself; `gps need <s>` asks for a
-position every so many seconds (0: none). `time` logs the clock, and
-`time set YYYY-MM-DD HH:MM:SS` sets it (UTC).
+position every so many seconds (0: none). `time` logs the clock and its
+rate correction, `time set YYYY-MM-DD HH:MM:SS` sets it (UTC),
+`time cal <min>` calibrates it against GPS time for so many minutes (0
+stops a run), and `time cal reset` removes the rate correction.
 
 Menu > APRS holds APRS mode (On or Off), Send now, Auto send (the beacon
 interval, kept in the codeplug) and Heard (the stations heard; Menu opens
