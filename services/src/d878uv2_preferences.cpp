@@ -42,7 +42,11 @@ constexpr std::size_t DmrMicGainAt = FieldsAt + 8;
 constexpr std::size_t FmMicGainAt = FieldsAt + 9;
 // The frequency offset in hertz, little-endian, signed.
 constexpr std::size_t FrequencyOffsetAt = FieldsAt + 10;
-constexpr std::size_t FieldsEnd = FieldsAt + 12;
+// The dedicated receive mode on, a choice of DedicatedMode's.
+constexpr std::size_t ModeAt = FieldsAt + 12;
+// Packets heard on the speaker in APRS mode: 0 off, 1 on.
+constexpr std::size_t AprsAudibleAt = FieldsAt + 13;
+constexpr std::size_t FieldsEnd = FieldsAt + 14;
 static_assert(FieldsEnd <= CrcAt);
 
 // The field bytes a record holds; a field past them reads as its default.
@@ -123,6 +127,8 @@ std::optional<RadioPreferences> decodePreferences(std::span<const std::uint8_t, 
     p.dmrMicGainDb = f.upTo(DmrMicGainAt, microphone_gain::MaxDigitalDb);
     p.fmMicGainDb = f.upTo(FmMicGainAt, microphone_gain::MaxFmDb);
     p.frequencyOffsetHz = f.signed16(FrequencyOffsetAt, static_cast<std::int16_t>(FrequencyOffset::MaxHz), d.frequencyOffsetHz);
+    p.mode = f.choice(ModeAt, d.mode);
+    p.aprsAudible = f.flag(AprsAudibleAt, d.aprsAudible);
     return p;
 }
 
@@ -145,6 +151,8 @@ void encodePreferences(const RadioPreferences &p, std::span<std::uint8_t, Prefer
     const auto offset = static_cast<std::uint16_t>(p.frequencyOffsetHz);
     record[FrequencyOffsetAt] = static_cast<std::uint8_t>(offset);
     record[FrequencyOffsetAt + 1] = static_cast<std::uint8_t>(offset >> 8);
+    record[ModeAt] = static_cast<std::uint8_t>(p.mode);
+    record[AprsAudibleAt] = p.aprsAudible ? 1 : 0;
     const std::uint32_t crc = lib::crc32(record.data(), CrcAt);
     for (std::size_t i = 0; i < 4; ++i) {
         record[CrcAt + i] = static_cast<std::uint8_t>(crc >> (8 * i));
