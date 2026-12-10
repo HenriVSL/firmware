@@ -146,9 +146,7 @@ fork field its default.
 | Field byte | Holds | Values |
 | --- | --- | --- |
 | 64 | The clock shows UTC rather than local time | 0 off, 1 on |
-| 65 | APRS received through the APRS board | 0 off, 1 on |
-| 66 | The speaker opens for packets in APRS mode | 0 off, 1 on |
-| 67 | The dedicated receive mode on at the last change | 0 none, 1 APRS |
+| 65-67 | Unused: earlier images of this fork kept APRS settings here; APRS keeps its own in the shared fields | 0xFF |
 | 68-79 | Free | 0xFF |
 
 A new fork field takes the next free byte here, never one below 64.

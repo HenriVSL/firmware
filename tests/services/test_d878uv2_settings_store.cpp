@@ -509,7 +509,7 @@ TEST_CASE("preferences record: the fork's area follows the shared fields, unused
     RadioPreferences p;
     const Record r = encoded(p);
     CHECK(r[5] == 80);
-    for (std::size_t i = 6 + 12; i < 6 + 80; ++i) {
+    for (std::size_t i = 6 + 64; i < 6 + 80; ++i) {
         CHECK(r[i] == 0xFF);
     }
     // A record with only the shared fields still reads.
