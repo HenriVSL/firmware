@@ -200,7 +200,8 @@ void showCarrier(bool heard)
 }
 
 // The screen's and LEDs' transmit indication.
-// @p call: the user's call or FM transmission, not a repeater wake-up.
+// @p call: the user's call or FM transmission, not a repeater wake-up
+// or a packet.
 void showTransmitting(bool on, bool call)
 {
     onAir = on;
@@ -1119,7 +1120,7 @@ void startTransmit()
     }
     transmitting = true;
     power::hold(power::AwakeReason::Transmit);
-    showTransmitting(true, true);
+    showTransmitting(true, !packet);
     transmitStarted = os::nowMs();
     log::info("fm") << "transmitting " << mhz(channel.transmitHz).view() << " MHz, power " << powerName(powerLevel)
                     << ", " << toneText(transmitTone).view() << ", timeout " << timeoutS << " s, audio "
