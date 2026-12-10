@@ -5,6 +5,7 @@
 
 #include "dmm/services/gps.h"
 
+#include <algorithm>
 #include <iterator>
 
 namespace dmm::app::ui::menu {
@@ -17,7 +18,7 @@ constexpr Row TopRows[] = {Group::Channel, Group::Roaming, Group::Gps, Group::Di
 constexpr Row ChannelRows[] = {Item::Squelch, Item::SquelchMode, Item::Power};
 constexpr Row RoamingRows[] = {Item::Roaming, Item::RoamStatus, Item::RoamZone};
 constexpr Row GpsRows[] = {Item::Gps, Item::GpsStatus, Item::GpsSystems};
-constexpr Row SettingsRows[] = {Group::Home, Group::Keys, Group::Battery, Group::Clock};
+constexpr Row SettingsRows[] = {Group::Home, Group::Audio, Group::Radio, Group::Keys, Group::Battery, Group::Clock};
 constexpr Row DisplayRows[] = {Item::Backlight, Item::BacklightTime, Item::MenuHelp};
 // The key test, for bringing up a radio, only in builds that have it.
 #ifdef DMM_KEY_TEST
@@ -29,6 +30,8 @@ constexpr std::string_view ToolsAbout = "The log and the version";
 #endif
 constexpr Row HomeRows[] = {Item::HomePreset, Item::HomeTop, Item::HomeClock, Item::HomeBig, Item::HomeMiddle,
     Item::HomeBeside, Item::HomeBottom, Item::HomeUpDown};
+constexpr Row AudioRows[] = {Item::DmrMicGain, Item::FmMicGain};
+constexpr Row RadioRows[] = {Item::FrequencyOffset};
 constexpr Row KeysRows[] = {Item::KeyLock, Item::AutoLock};
 constexpr Row BatteryRows[] = {Item::BatterySave};
 constexpr Row ClockRows[] = {Item::TimeZone};
@@ -39,9 +42,11 @@ constexpr GroupInfo Groups[] = {
     {"Roaming", "Moving between the roaming zone's repeaters", RoamingRows},
     {"GPS", "On or off, the fix and the satellite systems", GpsRows},
     {"Display", "Brightness, light time, help text", DisplayRows},
-    {"Settings", "Home screen, keys, battery and clock", SettingsRows},
+    {"Settings", "Screen, audio, radio, keys, battery, clock", SettingsRows},
     {"Tools", ToolsAbout, ToolsRows},
     {"Home screen", "What each row of the home screen shows", HomeRows},
+    {"Audio", "The microphone gain on DMR and FM", AudioRows},
+    {"Radio", "Frequency offset for a drifted reference", RadioRows},
     {"Keys", "What the key lock covers, and auto lock", KeysRows},
     {"Battery", "Battery save while the radio is quiet", BatteryRows},
     {"Clock", "The time zone", ClockRows},
@@ -60,6 +65,9 @@ constexpr ItemInfo Items[] = {
     {"Brightness", "Display brightness", Kind::Value},
     {"Light time", "How long the light stays on after a key", Kind::Value},
     {"Help text", "These two lines about the chosen row", Kind::Value},
+    {"DMR mic gain", "Voice level sent on DMR, from the next call", Kind::Value},
+    {"FM mic gain", "Voice level sent on FM, from the next call", Kind::Value},
+    {"Freq offset", "Shifts every frequency; Up and Down 500 Hz", Kind::Value},
     {"Lock covers", "What the key lock covers", Kind::Value},
     {"Auto lock", "Lock the keys after this long without use", Kind::Value},
     {"Battery save", "Sleep between checks for a signal while quiet", Kind::Value},
@@ -120,6 +128,11 @@ constexpr int ZoneFirstMinutes = -12 * 60;
 constexpr int ZoneLastMinutes = 14 * 60;
 constexpr int ZoneStepMinutes = 30;
 constexpr int MaxLevel = 5;
+namespace mic = services::microphone_gain;
+// What Up and Down move the frequency offset: the whole steps nearest 500 Hz.
+constexpr std::uint32_t OffsetCoarseMilliHz = 500'000;
+constexpr std::size_t OffsetCoarseSteps =
+    std::max<std::size_t>(1, (OffsetCoarseMilliHz + OffsetSteps.stepMilliHz() / 2) / OffsetSteps.stepMilliHz());
 
 std::span<const Fixed> fixedChoices(Item item)
 {
@@ -158,6 +171,30 @@ std::span<const Fixed> fixedChoices(Item item)
     default:
         return {};
     }
+}
+
+// The offset applied for a kept @p hz.
+ValueText offsetText(std::int32_t hz)
+{
+    services::FrequencyOffset offset = OffsetSteps;
+    offset.setHz(hz);
+    return offset.text();
+}
+
+// The offset choices, from the most negative step up.
+services::FrequencyOffset offsetChoice(std::size_t i)
+{
+    services::FrequencyOffset offset = OffsetSteps;
+    offset.setSteps(static_cast<int>(i) - offset.maxSteps());
+    return offset;
+}
+std::int32_t offsetChoiceValue(std::size_t i)
+{
+    return offsetChoice(i).hz();
+}
+ValueText offsetChoiceText(std::size_t i)
+{
+    return offsetChoice(i).text();
 }
 
 // "Always", "5 s", "2 min", "1 h".
@@ -295,6 +332,9 @@ Kept keptIn(Item item)
     case Item::HomeBottom:
     case Item::HomeUpDown:
     case Item::MenuHelp:
+    case Item::DmrMicGain:
+    case Item::FmMicGain:
+    case Item::FrequencyOffset:
         return Kept::Preferences;
     case Item::Squelch:
     case Item::Roaming:
@@ -326,6 +366,7 @@ bool previews(Item item)
     case Item::SquelchMode:
     case Item::Backlight:
     case Item::TimeZone:
+    case Item::FrequencyOffset:
         return true;
     default:
         return false;
@@ -352,6 +393,10 @@ std::int32_t choiceOf(Item item, const Settings &s)
         return s.backlight;
     case Item::BacklightTime:
         return s.backlightS;
+    case Item::DmrMicGain:
+        return s.dmrMicGainDb ? *s.dmrMicGainDb : FromCodeplug + s.plugDmrMicGainDb;
+    case Item::FmMicGain:
+        return s.fmMicGainDb ? *s.fmMicGainDb : FromCodeplug + s.plugFmMicGainDb;
     case Item::KeyLock:
         return k.knob ? 0 : k.keypad && k.side ? 1
             : k.keypad                         ? 2
@@ -382,6 +427,8 @@ std::int32_t choiceOf(Item item, const Settings &s)
         return static_cast<std::int32_t>(s.home.bottom);
     case Item::HomeUpDown:
         return static_cast<std::int32_t>(s.upDown);
+    case Item::FrequencyOffset:
+        return s.frequencyOffsetHz;
     case Item::RoamStatus:
     case Item::GpsStatus:
     case Item::Log:
@@ -420,6 +467,12 @@ void setChoice(Item item, std::int32_t value, Settings &s)
         break;
     case Item::BacklightTime:
         s.backlightS = static_cast<std::uint16_t>(value);
+        break;
+    case Item::DmrMicGain:
+        s.dmrMicGainDb = value < FromCodeplug ? std::optional(byte) : std::nullopt;
+        break;
+    case Item::FmMicGain:
+        s.fmMicGainDb = value < FromCodeplug ? std::optional(byte) : std::nullopt;
         break;
     case Item::KeyLock:
         s.keyLock.keypad = value != 3;
@@ -465,6 +518,9 @@ void setChoice(Item item, std::int32_t value, Settings &s)
     case Item::HomeUpDown:
         s.upDown = static_cast<services::HomeUpDown>(byte);
         break;
+    case Item::FrequencyOffset:
+        s.frequencyOffsetHz = static_cast<std::int16_t>(value);
+        break;
     case Item::RoamStatus:
     case Item::GpsStatus:
     case Item::Log:
@@ -491,6 +547,14 @@ ValueText valueText(Item item, std::int32_t value)
         return t;
     case Item::BacklightTime:
         return durationText(value);
+    case Item::DmrMicGain:
+    case Item::FmMicGain:
+        if (value >= FromCodeplug) {
+            t << "Plug ";
+            value -= FromCodeplug;
+        }
+        t << '+' << value << " dB";
+        return t;
     case Item::AutoLock:
         if (value == 0) {
             t << "Off";
@@ -509,6 +573,8 @@ ValueText valueText(Item item, std::int32_t value)
             return t;
         }
         break;
+    case Item::FrequencyOffset:
+        return offsetText(value);
     default:
         break;
     }
@@ -522,7 +588,7 @@ ValueText valueText(Item item, std::int32_t value)
 
 void Choices::add(std::int32_t value, std::string_view text, std::string_view note)
 {
-    if (m_count >= MaxChoices) {
+    if (m_count >= MaxChoices || m_madeValue != nullptr) {
         return;
     }
     m_value[m_count] = value;
@@ -531,8 +597,18 @@ void Choices::add(std::int32_t value, std::string_view text, std::string_view no
     ++m_count;
 }
 
+void Choices::make(std::size_t count, std::int32_t (*valueOf)(std::size_t), ValueText (*textOf)(std::size_t))
+{
+    m_count = count;
+    m_madeValue = valueOf;
+    m_madeText = textOf;
+}
+
 bool Choices::hasNotes() const
 {
+    if (m_madeValue != nullptr) {
+        return false;
+    }
     for (std::size_t i = 0; i < m_count; ++i) {
         if (m_note[i][0] != '\0') {
             return true;
@@ -544,14 +620,14 @@ bool Choices::hasNotes() const
 std::size_t Choices::find(std::int32_t value) const
 {
     for (std::size_t i = 0; i < m_count; ++i) {
-        if (m_value[i] == value) {
+        if (this->value(i) == value) {
             return i;
         }
     }
     return m_count;
 }
 
-bool listChoices(Item item, Choices &out)
+bool listChoices(Item item, Choices &out, const Settings &s)
 {
     out.clear();
     switch (item) {
@@ -568,14 +644,30 @@ bool listChoices(Item item, Choices &out)
         }
         return true;
     case Item::BacklightTime:
-        for (const std::uint16_t s : BacklightTimes) {
-            out.add(s, durationText(s).view());
+        for (const std::uint16_t seconds : BacklightTimes) {
+            out.add(seconds, durationText(seconds).view());
         }
         return true;
     case Item::TimeZone:
         for (int m = ZoneFirstMinutes; m <= ZoneLastMinutes; m += ZoneStepMinutes) {
             out.add(m, zoneText(m).view());
         }
+        return true;
+    case Item::DmrMicGain:
+    case Item::FmMicGain: {
+        const bool dmr = item == Item::DmrMicGain;
+        const std::int32_t plug = FromCodeplug + (dmr ? s.plugDmrMicGainDb : s.plugFmMicGainDb);
+        ValueText text;
+        text << "Codeplug " << valueText(item, plug - FromCodeplug).view();
+        out.add(plug, text.view());
+        for (std::int32_t db = mic::MinDb; db <= (dmr ? mic::MaxDigitalDb : mic::MaxFmDb); ++db) {
+            out.add(db, valueText(item, db).view());
+        }
+        return true;
+    }
+    case Item::FrequencyOffset:
+        out.make(2 * static_cast<std::size_t>(OffsetSteps.maxSteps()) + 1, offsetChoiceValue, offsetChoiceText);
+        out.setScale(OffsetCoarseSteps);
         return true;
     default:
         break;
@@ -621,7 +713,8 @@ Navigator::Step Navigator::press(Key key)
     case Key::Down: {
         // A large value goes up with Up; lists and buttons move as drawn.
         const int up = m_choosing && style() == Style::Spinner ? 1 : -1;
-        return move(key == Key::Up ? up : -up);
+        const int by = m_choosing && m_choices.coarse() > 0 ? static_cast<int>(m_choices.coarse()) : 1;
+        return move(key == Key::Up ? up * by : -up * by);
     }
     case Key::Menu:
         return select();
@@ -654,7 +747,11 @@ Navigator::Step Navigator::move(int steps)
         return Step::None;
     }
     const int from = static_cast<int>(m_choosing ? m_cursor : row());
-    const int to = ((from + steps) % n + n) % n;
+    const bool scale = m_choosing && m_choices.coarse() > 0;
+    const int to = scale ? std::clamp(from + steps, 0, n - 1) : ((from + steps) % n + n) % n;
+    if (scale && to == from) {
+        return Step::None;
+    }
     if (m_choosing) {
         m_cursor = static_cast<std::size_t>(to);
     } else {

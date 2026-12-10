@@ -20,12 +20,14 @@
 #include "dmm/services/home_screen.h"
 #include "dmm/services/input.h"
 #include "dmm/services/log.h"
+#include "dmm/services/microphone_gain.h"
 #include "dmm/services/power.h"
 #include "dmm/version.h"
 
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <optional>
 #include <string_view>
 
 namespace dmm::app::ui {
@@ -471,6 +473,50 @@ std::uint8_t roamingZone = services::RoamingSettings::NoZone;
 std::size_t roamingSites = 0;
 // Auto roaming: the codeplug's choice at start, then the menu's.
 bool autoRoaming = false;
+// Microphone gain on DMR and FM: the codeplug's levels in dB, and the dB
+// set on the radio, which wins.
+std::uint8_t plugDmrMicGainDb = services::microphone_gain::StandardDb;
+std::uint8_t plugFmMicGainDb = services::microphone_gain::StandardDb;
+std::optional<std::uint8_t> dmrMicGainDb;
+std::optional<std::uint8_t> fmMicGainDb;
+
+void postMicrophoneGain()
+{
+    radio::post(radio::MicrophoneGain{static_cast<std::int8_t>(dmrMicGainDb.value_or(plugDmrMicGainDb)),
+        static_cast<std::int8_t>(fmMicGainDb.value_or(plugFmMicGainDb))});
+}
+
+// "+20 dB", or "codeplug" for none.
+lib::StaticString<10> keptGainText(std::optional<std::uint8_t> db)
+{
+    lib::StaticString<10> t;
+    if (db) {
+        t << '+' << *db << " dB";
+    } else {
+        t << "codeplug";
+    }
+    return t;
+}
+
+// "microphone gain: DMR +8 dB (codeplug), FM +20 dB".
+void logMicrophoneGain()
+{
+    log::info("ui") << "microphone gain: DMR +" << dmrMicGainDb.value_or(plugDmrMicGainDb) << " dB"
+                    << (dmrMicGainDb ? "" : " (codeplug)") << ", FM +" << fmMicGainDb.value_or(plugFmMicGainDb) << " dB"
+                    << (fmMicGainDb ? "" : " (codeplug)");
+}
+
+// The frequency offset in use: a whole step of menu::OffsetSteps.
+std::int16_t frequencyOffsetHz = 0;
+
+// The step nearest @p hz, as the menu and the preferences record hold it.
+std::int16_t offsetStep(std::int32_t hz)
+{
+    services::FrequencyOffset offset = menu::OffsetSteps;
+    offset.setHz(hz);
+    return static_cast<std::int16_t>(offset.hz());
+}
+
 struct RoamState
 {
     bool searching = false;
@@ -810,7 +856,10 @@ void uiMain(void *)
             if (selector.settings().voiceEnhancement) {
                 radio::post(radio::VoiceEnhancement{true});
             }
-            radio::post(radio::FmMicrophoneLevel{selector.settings().fmMicrophoneLevel});
+            plugDmrMicGainDb =
+                static_cast<std::uint8_t>(services::microphone_gain::fromLevel(selector.settings().dmrMicrophoneLevel));
+            plugFmMicGainDb =
+                static_cast<std::uint8_t>(services::microphone_gain::fromLevel(selector.settings().fmMicrophoneLevel));
             gpsAtStart = selector.settings().gps;
             gpsSystems = selector.settings().gpsSystems;
             timeZoneMinutes = selector.settings().timeZoneMinutes;
@@ -831,6 +880,13 @@ void uiMain(void *)
             homeLayout = p->home;
             menuHelp = p->menuHelp;
             homeUpDown = p->upDown;
+            dmrMicGainDb = p->dmrMicGainDb;
+            fmMicGainDb = p->fmMicGainDb;
+            frequencyOffsetHz = offsetStep(p->frequencyOffsetHz);
+        }
+        postMicrophoneGain();
+        if (frequencyOffsetHz != 0) {
+            radio::post(radio::FmOffset{frequencyOffsetHz});
         }
     }
 
@@ -1002,6 +1058,11 @@ void uiMain(void *)
         s.home = homeLayout;
         s.upDown = homeUpDown;
         s.menuHelp = menuHelp;
+        s.dmrMicGainDb = dmrMicGainDb;
+        s.fmMicGainDb = fmMicGainDb;
+        s.plugDmrMicGainDb = plugDmrMicGainDb;
+        s.plugFmMicGainDb = plugFmMicGainDb;
+        s.frequencyOffsetHz = frequencyOffsetHz;
         return s;
     };
     // A row's value: the setting's, or the state of what the row opens.
@@ -1165,6 +1226,9 @@ void uiMain(void *)
             p.home = homeLayout;
             p.menuHelp = menuHelp;
             p.upDown = homeUpDown;
+            p.dmrMicGainDb = dmrMicGainDb;
+            p.fmMicGainDb = fmMicGainDb;
+            p.frequencyOffsetHz = frequencyOffsetHz;
             settingsStore->keepPreferences(p, os::nowMs());
         }
     };
@@ -1316,6 +1380,15 @@ void uiMain(void *)
             log::info("ui") << "up/down "
                             << menu::valueText(menu::Item::HomeUpDown, menu::choiceOf(menu::Item::HomeUpDown, s)).view();
         }
+        if (s.dmrMicGainDb != was.dmrMicGainDb || s.fmMicGainDb != was.fmMicGainDb) {
+            dmrMicGainDb = s.dmrMicGainDb;
+            fmMicGainDb = s.fmMicGainDb;
+            postMicrophoneGain();
+        }
+        if (s.frequencyOffsetHz != was.frequencyOffsetHz) {
+            frequencyOffsetHz = s.frequencyOffsetHz;
+            radio::post(radio::FmOffset{frequencyOffsetHz});
+        }
         if (channel) {
             useChannel(false);
         }
@@ -1403,7 +1476,7 @@ void uiMain(void *)
             break;
         case Step::Choose: {
             const menu::Item item = menuNav.current().item;
-            if (!menu::listChoices(item, menuNav.choices())) {
+            if (!menu::listChoices(item, menuNav.choices(), menuSettings())) {
                 listCodeplugChoices(item, menuNav.choices());
             }
             menuNav.choose(menu::choiceOf(item, menuSettings()));
@@ -1756,10 +1829,31 @@ void uiMain(void *)
                                radio::post(radio::RoamAutomatic{autoRoaming});
                                keepSettings();
                            },
+                           [&](const MicrophoneGain &g) {
+                               auto set = [](std::int8_t db, std::optional<std::uint8_t> &kept) {
+                                   if (db == MicrophoneGain::Unchanged) {
+                                       return false;
+                                   }
+                                   kept = db == MicrophoneGain::FromCodeplug ? std::nullopt
+                                                                             : std::optional(static_cast<std::uint8_t>(db));
+                                   return true;
+                               };
+                               const bool dmr = set(g.dmrDb, dmrMicGainDb);
+                               if (set(g.fmDb, fmMicGainDb) || dmr) {
+                                   postMicrophoneGain();
+                                   keepPreferences();
+                               }
+                               logMicrophoneGain();
+                           },
                            [&](const KeyLockSettings &s) {
                                keyLock.setSettings(s.settings);
                                refreshLockMark();
                                logLockSettings();
+                           },
+                           [&](const FrequencyOffset &o) {
+                               frequencyOffsetHz = offsetStep(o.hz);
+                               radio::post(radio::FmOffset{frequencyOffsetHz});
+                               keepPreferences();
                            },
                            [&](const KeyLockReport &) { logLockSettings(); },
                            [&](const SelectChannel &s) {
@@ -1807,7 +1901,10 @@ void uiMain(void *)
                                                    << static_cast<int>(h.middle) << ' ' << static_cast<int>(h.beside) << ' '
                                                    << static_cast<int>(h.bottom) << ", menu help "
                                                    << (p->menuHelp ? "on" : "off") << ", up/down "
-                                                   << static_cast<int>(p->upDown);
+                                                   << static_cast<int>(p->upDown) << ", mic gain DMR "
+                                                   << keptGainText(p->dmrMicGainDb).view() << ", FM "
+                                                   << keptGainText(p->fmMicGainDb).view() << ", frequency offset "
+                                                   << menu::valueText(menu::Item::FrequencyOffset, p->frequencyOffsetHz).view();
                                } else {
                                    log::info("ui") << "no preferences record";
                                }

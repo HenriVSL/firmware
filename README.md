@@ -29,6 +29,13 @@ directory. PTT wakes an idle repeater and calls the channel's contact.
 Direct (simplex) calls, voice enhancement and the shaped amplifier
 keying at High and Turbo are implemented, not yet tested on the radio.
 
+**Frequency offset.** For a radio whose frequency reference has
+drifted, an offset in 62.5 Hz steps, up to 5 kHz either way, moves every
+receive and transmit frequency back onto the nominal one. Menu >
+Settings > Radio or the console's `fm offset <Hz>` sets it, and it is
+kept across restarts. What it is for and how to find the value is in
+`docs/frequency-offset.md`.
+
 **Roaming.** A DMR channel with roaming on works through a repeater of
 the codeplug's roaming zone, so one channel per talkgroup covers a whole
 network. With auto roaming on, between calls the radio learns the
@@ -189,9 +196,9 @@ The menu lists what is used while operating first: Channel (squelch,
 squelch type, power), Roaming (on or off, status, roaming zone), GPS
 (on or off, status, satellite systems) and Display (brightness, light
 time, help text). Settings holds the setup in groups: Home screen (a
-preset, or what each row shows, and what Up and Down do), Keys (what
-the lock covers, auto lock), Battery (battery save) and Clock (time
-zone).
+preset, or what each row shows, and what Up and Down do), Audio (DMR
+and FM microphone gain), Radio (frequency offset), Keys (what the lock
+covers, auto lock), Battery (battery save) and Clock (time zone).
 Tools opens the log and shows the version; debug builds also have the
 key test there (built in any build with `-DDMM_KEY_TEST=ON`). The panel
 under the list says what the chosen row does (Display > Help text Off
