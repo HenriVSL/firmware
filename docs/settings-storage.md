@@ -132,9 +132,11 @@ The fields, by record byte (`d878uv2_preferences.cpp`):
 | 6-11 | Home screen layout: top line, clock, large name, middle row, next to power, bottom row |
 | 12 | Menu help text: 0 hidden, 1 shown |
 | 13 | Up and Down on the home screen |
-| 14-17 | Reserved |
+| 14-15 | Microphone gain on DMR and on FM, in dB; 0xFF follows the codeplug |
+| 16-17 | Frequency offset in hertz, signed, little-endian |
 | 18 | The dedicated receive mode on: 0 none, 1 APRS |
 | 19 | Packets on the speaker in APRS mode: 0 off, 1 on |
+| 70-85 | This fork's own fields (below) |
 
 A record with another mark or version, more field bytes than fit, or a
 wrong checksum counts as none: every preference then has its default.
