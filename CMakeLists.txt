@@ -29,6 +29,9 @@ else()
     endif()
 endif()
 
+# Release line: upstream main + APRS (#21) + the SCT3258 boot slot.
+set(DMM_RELEASE_SUFFIX "-aprs.1")
+set(DMM_VERSION "${PROJECT_VERSION}${DMM_RELEASE_SUFFIX}")
 configure_file(cmake/templates/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/dmm/version.h @ONLY)
 add_library(dmm_version INTERFACE)
 target_include_directories(dmm_version INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/generated)
