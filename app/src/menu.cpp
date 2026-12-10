@@ -25,11 +25,11 @@ constexpr Row SettingsRows[] = {
 constexpr Row DisplayRows[] = {Item::Backlight, Item::BacklightTime, Item::MenuHelp};
 // The key test, for bringing up a radio, only in builds that have it.
 #ifdef DMM_KEY_TEST
-constexpr Row ToolsRows[] = {Item::Activity, Item::Log, Item::KeyTest, Item::Version};
-constexpr std::string_view ToolsAbout = "Activity, the log, the key test and the version";
+constexpr Row ToolsRows[] = {Group::Codeplug, Item::Activity, Item::Log, Item::KeyTest, Item::Version};
+constexpr std::string_view ToolsAbout = "Codeplug, activity, the log, key test and version";
 #else
-constexpr Row ToolsRows[] = {Item::Activity, Item::Log, Item::Version};
-constexpr std::string_view ToolsAbout = "Activity, the log and the version";
+constexpr Row ToolsRows[] = {Group::Codeplug, Item::Activity, Item::Log, Item::Version};
+constexpr std::string_view ToolsAbout = "Codeplug, activity, the log and the version";
 #endif
 constexpr Row HomeRows[] = {Item::HomePreset, Item::HomeTop, Item::HomeClock, Item::HomeBig, Item::HomeMiddle,
     Item::HomeBeside, Item::HomeBottom, Item::HomeUpDown};
@@ -39,6 +39,9 @@ constexpr Row KeysRows[] = {Item::KeyLock, Item::AutoLock};
 constexpr Row BatteryRows[] = {Item::BatterySave};
 constexpr Row ClockRows[] = {Item::TimeZone, Item::ClockShown, Item::ClockCalibration};
 constexpr Row AprsSettingsRows[] = {Item::AprsPower, Item::AprsAudible};
+constexpr Row CodeplugRows[] = {Item::PlugChannels, Item::PlugZones, Item::PlugContacts, Item::PlugGroupLists,
+    Item::PlugRepeaters, Item::PlugRoamZones, Item::PlugRadioIds, Item::PlugSettings, Item::PlugMoreSettings,
+    Item::PlugAprs, Item::PlugAprsText};
 
 constexpr GroupInfo Groups[] = {
     {"Menu", "", TopRows},
@@ -56,6 +59,7 @@ constexpr GroupInfo Groups[] = {
     {"Battery", "Battery save while the radio is quiet", BatteryRows},
     {"Clock", "Time zone, local or UTC, and calibration", ClockRows},
     {"APRS", "Send power, and packets on the speaker", AprsSettingsRows},
+    {"Codeplug", "Every record and value of the codeplug, edited", CodeplugRows},
 };
 static_assert(std::size(Groups) == static_cast<std::size_t>(Group::Count));
 
@@ -95,6 +99,17 @@ constexpr ItemInfo Items[] = {
     {"Next to power", "Voltage, volume, signal or none", Kind::Value},
     {"Bottom row", "Details, last caller or GPS position", Kind::Value},
     {"Up/Down", "Up and Down: next zone, next channel or off", Kind::Value},
+    {"Channels", "Every channel: names, frequencies, DMR, tones", Kind::Screen},
+    {"Zones", "Zone names", Kind::Screen},
+    {"Contacts", "Contact names and numbers", Kind::Screen},
+    {"RX groups", "Receive group lists", Kind::Screen},
+    {"Repeaters", "The roaming zones' repeaters", Kind::Screen},
+    {"Roam zones", "Roaming zone names", Kind::Screen},
+    {"Radio IDs", "The radio's own DMR IDs", Kind::Screen},
+    {"Settings", "The radio's settings; saving restarts it", Kind::Screen},
+    {"More settings", "Further settings: GPS; saving restarts it", Kind::Screen},
+    {"APRS", "APRS station and beacon", Kind::Screen},
+    {"APRS text", "The text sent with the position", Kind::Screen},
     {"Activity", "Calls, roaming moves and GPS fixes, newest first", Kind::Screen},
     {"Log", "The radio's log; hold Exit for the next screen", Kind::Screen},
     {"Key test", "Shows each key pressed; hold Exit for the next", Kind::Screen},
@@ -345,6 +360,21 @@ bool splitAbout(std::string_view text, std::string_view &first, std::string_view
     return second.size() <= AboutChars;
 }
 
+services::plug::Book bookOf(Item item)
+{
+    constexpr auto First = static_cast<std::size_t>(Item::PlugChannels);
+    static_assert(static_cast<std::size_t>(Item::PlugAprsText) - First + 1 ==
+        static_cast<std::size_t>(services::plug::Book::Count));
+    const auto i = static_cast<std::size_t>(item);
+    return i >= First && i <= static_cast<std::size_t>(Item::PlugAprsText) ? static_cast<services::plug::Book>(i - First)
+                                                                           : services::plug::Book::Count;
+}
+
+Item itemOf(services::plug::Book book)
+{
+    return static_cast<Item>(static_cast<std::size_t>(Item::PlugChannels) + static_cast<std::size_t>(book));
+}
+
 Kept keptIn(Item item)
 {
     switch (item) {
@@ -387,6 +417,17 @@ Kept keptIn(Item item)
     case Item::GpsStatus:
     case Item::AprsSend:
     case Item::AprsHeard:
+    case Item::PlugChannels:
+    case Item::PlugZones:
+    case Item::PlugContacts:
+    case Item::PlugGroupLists:
+    case Item::PlugRepeaters:
+    case Item::PlugRoamZones:
+    case Item::PlugRadioIds:
+    case Item::PlugSettings:
+    case Item::PlugMoreSettings:
+    case Item::PlugAprs:
+    case Item::PlugAprsText:
     case Item::Activity:
     case Item::Log:
     case Item::KeyTest:
@@ -483,6 +524,17 @@ std::int32_t choiceOf(Item item, const Settings &s)
     case Item::GpsStatus:
     case Item::AprsSend:
     case Item::AprsHeard:
+    case Item::PlugChannels:
+    case Item::PlugZones:
+    case Item::PlugContacts:
+    case Item::PlugGroupLists:
+    case Item::PlugRepeaters:
+    case Item::PlugRoamZones:
+    case Item::PlugRadioIds:
+    case Item::PlugSettings:
+    case Item::PlugMoreSettings:
+    case Item::PlugAprs:
+    case Item::PlugAprsText:
     case Item::Activity:
     case Item::Log:
     case Item::KeyTest:
@@ -596,6 +648,17 @@ void setChoice(Item item, std::int32_t value, Settings &s)
     case Item::GpsStatus:
     case Item::AprsSend:
     case Item::AprsHeard:
+    case Item::PlugChannels:
+    case Item::PlugZones:
+    case Item::PlugContacts:
+    case Item::PlugGroupLists:
+    case Item::PlugRepeaters:
+    case Item::PlugRoamZones:
+    case Item::PlugRadioIds:
+    case Item::PlugSettings:
+    case Item::PlugMoreSettings:
+    case Item::PlugAprs:
+    case Item::PlugAprsText:
     case Item::Activity:
     case Item::Log:
     case Item::KeyTest:
