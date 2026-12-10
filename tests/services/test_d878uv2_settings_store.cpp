@@ -522,8 +522,9 @@ TEST_CASE("preferences record: the dedicated mode and packet sound at field byte
 {
     RadioPreferences p;
     Record r = encoded(p);
-    CHECK(r[5] == 14);
-    // The defaults: no mode, quiet.
+    // The record holds the fork's area as well; field bytes 8 to 11 the
+    // microphone gains and the frequency offset. The defaults: no mode, quiet.
+    CHECK(r[5] == 80);
     CHECK(r[6 + 12] == 0);
     CHECK(r[6 + 13] == 0);
 

@@ -2727,6 +2727,9 @@ void uiMain(void *)
                                }
                            },
                            [&](const Packet &p) {
+                               if (p.sent) {
+                                   logEvent(services::EventKind::AprsBeacon);
+                               }
                                notice(p.sent ? "Beacon sent" : "Beacon not sent");
                            },
                            [&](const AprsHeard &) {
