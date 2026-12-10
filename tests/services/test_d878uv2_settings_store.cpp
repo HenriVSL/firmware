@@ -483,3 +483,102 @@ TEST_CASE("preferences record: a record from a later version with more field byt
     seal(r);
     CHECK(dmm::services::d878uv2::decodePreferences(r).has_value());
 }
+
+TEST_CASE("preferences record: the home screen layout round trip")
+{
+    using dmm::services::HomeLayout;
+    RadioPreferences p;
+    p.home.top = HomeLayout::Top::Number;
+    p.home.clock = false;
+    p.home.big = HomeLayout::Big::Zone;
+    p.home.middle = HomeLayout::Middle::Signal;
+    p.home.beside = HomeLayout::Beside::Volume;
+    p.home.bottom = HomeLayout::Bottom::Position;
+    const auto q = dmm::services::d878uv2::decodePreferences(encoded(p));
+    REQUIRE(q.has_value());
+    CHECK(q->home == p.home);
+
+    p.home.beside = HomeLayout::Beside::None;
+    const auto none = dmm::services::d878uv2::decodePreferences(encoded(p));
+    REQUIRE(none.has_value());
+    CHECK(none->home.beside == HomeLayout::Beside::None);
+}
+
+TEST_CASE("preferences record: the menu's help text round trip, shown by default")
+{
+    RadioPreferences p;
+    CHECK(p.menuHelp);
+    p.menuHelp = false;
+    const auto q = dmm::services::d878uv2::decodePreferences(encoded(p));
+    REQUIRE(q.has_value());
+    CHECK(!q->menuHelp);
+
+    // A record from before the field (the home screen's six bytes only)
+    // shows it.
+    Record r = encoded(p);
+    r[5] = 6;
+    seal(r);
+    const auto old = dmm::services::d878uv2::decodePreferences(r);
+    REQUIRE(old.has_value());
+    CHECK(old->menuHelp);
+    CHECK(old->home == p.home);
+}
+
+TEST_CASE("preferences record: Up and Down's use round trip, zones by default")
+{
+    using dmm::services::HomeUpDown;
+    RadioPreferences p;
+    CHECK(p.upDown == HomeUpDown::Zone);
+    for (const HomeUpDown u : {HomeUpDown::Channel, HomeUpDown::Off, HomeUpDown::Zone}) {
+        p.upDown = u;
+        const auto q = dmm::services::d878uv2::decodePreferences(encoded(p));
+        REQUIRE(q.has_value());
+        CHECK(q->upDown == u);
+    }
+
+    // A record from before the field (up to the help text) and a value
+    // out of range give zones.
+    p.upDown = HomeUpDown::Off;
+    p.menuHelp = false;
+    Record r = encoded(p);
+    r[5] = 7;
+    seal(r);
+    auto old = dmm::services::d878uv2::decodePreferences(r);
+    REQUIRE(old.has_value());
+    CHECK(old->upDown == HomeUpDown::Zone);
+    CHECK(!old->menuHelp);
+    r = encoded(p);
+    r[13] = static_cast<std::uint8_t>(HomeUpDown::Count);
+    seal(r);
+    old = dmm::services::d878uv2::decodePreferences(r);
+    REQUIRE(old.has_value());
+    CHECK(old->upDown == HomeUpDown::Zone);
+}
+
+TEST_CASE("preferences record: a record without the home screen bytes gives the default layout")
+{
+    using dmm::services::HomeLayout;
+    RadioPreferences p;
+    p.home.big = HomeLayout::Big::Contact;
+    p.home.clock = false;
+    // A record from before the layout: no field bytes.
+    Record r = encoded(p);
+    r[5] = 0;
+    seal(r);
+    auto q = dmm::services::d878uv2::decodePreferences(r);
+    REQUIRE(q.has_value());
+    CHECK(q->home == HomeLayout{});
+
+    // Values out of range read as their defaults, one by one.
+    r = encoded(p);
+    r[6] = static_cast<std::uint8_t>(HomeLayout::Top::Count);
+    r[7] = 2;
+    r[8] = 0xFF;
+    seal(r);
+    q = dmm::services::d878uv2::decodePreferences(r);
+    REQUIRE(q.has_value());
+    CHECK(q->home.top == HomeLayout{}.top);
+    CHECK(q->home.clock == HomeLayout{}.clock);
+    CHECK(q->home.big == HomeLayout{}.big);
+    CHECK(q->home.middle == p.home.middle);
+}

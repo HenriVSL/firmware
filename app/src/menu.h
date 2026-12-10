@@ -5,6 +5,7 @@
 
 #include "dmm/lib/format.h"
 #include "dmm/services/codeplug.h"
+#include "dmm/services/home_screen.h"
 #include "dmm/services/input.h"
 #include "dmm/services/key_lock.h"
 #include "dmm/services/power_level.h"
@@ -37,13 +38,22 @@ enum class Item : std::uint8_t
     Gps,
     Backlight,
     BacklightTime,
+    MenuHelp, // the panel about the chosen row, shown or not
     KeyLock,
     AutoLock,
     BatterySave,
     TimeZone,
     GpsSystems,
-    Log,     // opens the log
-    KeyTest, // opens the key test
+    HomePreset, // a whole home screen layout at once
+    HomeTop,
+    HomeClock,
+    HomeBig,
+    HomeMiddle,
+    HomeBeside,
+    HomeBottom,
+    HomeUpDown, // what Up and Down do on the home screen
+    Log,        // opens the log
+    KeyTest,    // opens the key test
     Version,
     Count,
 };
@@ -59,6 +69,7 @@ enum class Group : std::uint8_t
     Display,
     Settings,
     Tools,
+    Home,
     Keys,
     Battery,
     Clock,
@@ -152,13 +163,17 @@ struct Settings
     bool gps = false;
     std::uint8_t gpsSystems = 3;
     std::int16_t timeZoneMinutes = 0;
+    services::HomeLayout home;
+    services::HomeUpDown upDown = services::HomeUpDown::Zone;
+    bool menuHelp = true;
 };
 
-/// Where a setting is kept: the general settings, the channel in use, or
-/// nowhere.
+/// Where a setting is kept: the general settings, the radio's own
+/// preferences, the channel in use, or nowhere.
 enum class Kept : std::uint8_t
 {
     Settings,
+    Preferences,
     Channel,
     No,
 };
