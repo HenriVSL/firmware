@@ -10,8 +10,8 @@ project(deltamm
 # This fork's releases: <upstream version>-6HL-<release>. The release
 # number keeps counting across upstream versions; naming the upstream
 # version here makes each new one a deliberate step.
-set(DMM_FORK_BASE 0.25.0)
-set(DMM_FORK_RELEASE 8)
+set(DMM_FORK_BASE 0.26.0)
+set(DMM_FORK_RELEASE 9)
 if(NOT PROJECT_VERSION VERSION_EQUAL DMM_FORK_BASE)
     message(FATAL_ERROR "The upstream version is now ${PROJECT_VERSION}, the fork's release is set for "
                         "${DMM_FORK_BASE}: set DMM_FORK_BASE to ${PROJECT_VERSION} and step DMM_FORK_RELEASE.")
