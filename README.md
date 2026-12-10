@@ -130,10 +130,12 @@ a failed first configure can leave the build without optimisation, and
 such firmware does not start.
 
 The D878UVII's DMR baseband chip, the SCT3258, needs a 2 KB boot program
-made for that chip, loaded into it at every power-on. The build takes it
-from your own copy of the radio's factory firmware update file
-(`DMM_STOCK_FIRMWARE`) and checks its hash. Everything that uses the
-SCT3258, FM audio included, is built when this option is given.
+made for that chip, loaded into it at every power-on. The image keeps it
+in a slot that the build fills from your own copy of the radio's factory
+firmware update file (`DMM_STOCK_FIRMWARE`), after checking its hash.
+Without the option the slot stays empty; `dmm-radio prepare` and
+`dmm-radio fill-boot` fill it later from the same file. With an empty
+slot, DMR and FM audio do not work (`docs/sct3258-boot-slot.md`).
 
 ### 2. Back up the radio
 
@@ -253,6 +255,7 @@ for the console commands.
 | `tests/` | Host unit tests |
 | `docs/hw-tests/` | One hardware checklist per release |
 | `docs/update-mode.md` | Flashing through the boot loader |
+| `docs/loader.md` | DeltaMM's loader: updates over USB with a fallback |
 
 `ARCHITECTURE.md` describes how the parts fit together, `AGENTS.md`
 lists the coding and commit rules, and `CREDITS.md` thanks the people who
