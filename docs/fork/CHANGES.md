@@ -7,7 +7,8 @@ try list is `docs/hw-tests/v<ver>-6HL-<N>.md` (on `fork/base2` since
 
 | Build | Date | Commit | Base |
 | --- | --- | --- | --- |
-| 0.26.0-6HL-10 | 2026-12-12, on the radio as a trial | 24bd57fe (tag `v0.26.0-6HL-10` once confirmed) | upstream 0.26.0 |
+| 0.26.0-6HL-11 | 2026-12-12, first public release | tag `v0.26.0-6HL-11` | upstream 0.26.0 |
+| 0.26.0-6HL-10 | 2026-12-12, on the radio, confirmed | 24bd57fe (tag `v0.26.0-6HL-10`) | upstream 0.26.0 |
 | 0.26.0-6HL-9 | 2026-12-10, on the radio 2026-12-12 | fe0dfdca (tag `v0.26.0-6HL-9`) | upstream 0.26.0 |
 | 0.25.0-6HL-8 | 2026-11-16 | 596f35aa, tag `v0.25.0-6HL-8` (image built at f5239d77, tag `v0.25.0-6HL-8-image`; tagged 2026-12-12) | upstream 0.25.0 (5dec1c0e) |
 | 0.25.0-6HL-7-pr56 | 2026-11-07 | `test/oh6hl-pr56` 1886e94d | 0.25.0 + PR #56 |
@@ -21,6 +22,15 @@ Not fork releases: `review-1` … `review-7`, `review-aprs` (upstream
 review images, version without -6HL), `0.22.0-PR-1` … `5` (previews of
 upstream with the open PRs, branch `pr-preview`), `rtty-2`/`rtty-3`
 (0.24.0-6HL-6-rtty, `feat/rtty` on 6HL-6), `mem-diet`, `loader-test`.
+
+## 0.26.0-6HL-11
+
+6HL-10 without `fork/offset-2khz` (reverted on `oh6hl-main`): the default
+frequency offset is 0 Hz again; Henri's radio keeps +2000 Hz in its
+preferences record (set with the web codeplug editor). The first build
+published as a GitHub release of HenriVSL/firmware, boot slot empty, with
+DeltaMM's loader files, so the web flasher offers it for Install and
+Update. Try list `docs/hw-tests/v0.26.0-6HL-11.md`.
 
 ## 0.26.0-6HL-10
 

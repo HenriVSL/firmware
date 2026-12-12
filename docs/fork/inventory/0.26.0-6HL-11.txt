@@ -1,0 +1,654 @@
+## version
+version 0.26.0-6HL-10
+commit 25a33cccf154904573cfd40b70a40eba2550ab7d
+
+## sources
+source app/src/activity.cpp
+source app/src/activity.h
+source app/src/app.cpp
+source app/src/aprs.cpp
+source app/src/aprs.h
+source app/src/aprs_screens.cpp
+source app/src/aprs_screens.h
+source app/src/audio.cpp
+source app/src/audio.h
+source app/src/draw.cpp
+source app/src/draw.h
+source app/src/gps.cpp
+source app/src/gps.h
+source app/src/input.cpp
+source app/src/input.h
+source app/src/menu.cpp
+source app/src/menu.h
+source app/src/menu_screen.cpp
+source app/src/menu_screen.h
+source app/src/plug_screens.cpp
+source app/src/plug_screens.h
+source app/src/radio.cpp
+source app/src/radio.h
+source app/src/radio_internal.h
+source app/src/roaming.cpp
+source app/src/roaming.h
+source app/src/screen_stream.cpp
+source app/src/screen_stream.h
+source app/src/standby.cpp
+source app/src/standby.h
+source app/src/system.cpp
+source app/src/system.h
+source app/src/ui.cpp
+source app/src/ui.h
+source services/src/afsk.cpp
+source services/src/afsk_demodulator.cpp
+source services/src/aprs.cpp
+source services/src/aprs_home.cpp
+source services/src/audio.cpp
+source services/src/ax25.cpp
+source services/src/battery.cpp
+source services/src/boot_image.cpp
+source services/src/boot_loader.cpp
+source services/src/boot_record.cpp
+source services/src/casic_receiver.cpp
+source services/src/channel_selector.cpp
+source services/src/clock.cpp
+source services/src/d878uv2_calibration.cpp
+source services/src/d878uv2_codeplug.cpp
+source services/src/d878uv2_layout.h
+source services/src/d878uv2_plug_editor.cpp
+source services/src/d878uv2_preferences.cpp
+source services/src/d878uv2_programming.cpp
+source services/src/d878uv2_settings_store.cpp
+source services/src/d878uv2_storage.cpp
+source services/src/data_link.cpp
+source services/src/dedicated_mode.cpp
+source services/src/dmr.cpp
+source services/src/fonts/spleen_12x24.cpp
+source services/src/fonts/spleen_5x8.cpp
+source services/src/fonts/spleen_6x12.cpp
+source services/src/fonts/spleen_8x16.cpp
+source services/src/frequency_offset.cpp
+source services/src/gps_schedule.cpp
+source services/src/home_screen.cpp
+source services/src/input.cpp
+source services/src/key_lock.cpp
+source services/src/loader_protocol.cpp
+source services/src/log.cpp
+source services/src/nmea.cpp
+source services/src/power.cpp
+source services/src/rda1846_transceiver.cpp
+source services/src/roaming.cpp
+source services/src/sct3258_baseband.cpp
+source services/src/text.cpp
+source services/src/usb_log.cpp
+source services/include/dmm/services/afsk.h
+source services/include/dmm/services/afsk_demodulator.h
+source services/include/dmm/services/aprs.h
+source services/include/dmm/services/aprs_home.h
+source services/include/dmm/services/audio.h
+source services/include/dmm/services/audio_sampler.h
+source services/include/dmm/services/ax25.h
+source services/include/dmm/services/baseband.h
+source services/include/dmm/services/battery.h
+source services/include/dmm/services/battery_saver.h
+source services/include/dmm/services/boot_flash.h
+source services/include/dmm/services/boot_image.h
+source services/include/dmm/services/boot_loader.h
+source services/include/dmm/services/boot_record.h
+source services/include/dmm/services/byte_channel.h
+source services/include/dmm/services/calibration.h
+source services/include/dmm/services/casic_receiver.h
+source services/include/dmm/services/channel_selector.h
+source services/include/dmm/services/clock.h
+source services/include/dmm/services/codeplug.h
+source services/include/dmm/services/d878uv2_boot_layout.h
+source services/include/dmm/services/d878uv2_calibration.h
+source services/include/dmm/services/d878uv2_codeplug.h
+source services/include/dmm/services/d878uv2_plug_editor.h
+source services/include/dmm/services/d878uv2_preferences.h
+source services/include/dmm/services/d878uv2_programming.h
+source services/include/dmm/services/d878uv2_settings_store.h
+source services/include/dmm/services/d878uv2_storage.h
+source services/include/dmm/services/data_link.h
+source services/include/dmm/services/dedicated_mode.h
+source services/include/dmm/services/display.h
+source services/include/dmm/services/dmr.h
+source services/include/dmm/services/event_log.h
+source services/include/dmm/services/fm_transceiver.h
+source services/include/dmm/services/font.h
+source services/include/dmm/services/frequency_offset.h
+source services/include/dmm/services/gps.h
+source services/include/dmm/services/gps_schedule.h
+source services/include/dmm/services/home_screen.h
+source services/include/dmm/services/input.h
+source services/include/dmm/services/key_lock.h
+source services/include/dmm/services/leds.h
+source services/include/dmm/services/loader_protocol.h
+source services/include/dmm/services/log.h
+source services/include/dmm/services/log_sink.h
+source services/include/dmm/services/microphone_gain.h
+source services/include/dmm/services/nmea.h
+source services/include/dmm/services/packet_modem.h
+source services/include/dmm/services/plug_editor.h
+source services/include/dmm/services/power.h
+source services/include/dmm/services/power_level.h
+source services/include/dmm/services/programming.h
+source services/include/dmm/services/rda1846_transceiver.h
+source services/include/dmm/services/rf_hardware.h
+source services/include/dmm/services/roaming.h
+source services/include/dmm/services/sct3258_baseband.h
+source services/include/dmm/services/settings_store.h
+source services/include/dmm/services/squelch_gate.h
+source services/include/dmm/services/stall_watch.h
+source services/include/dmm/services/storage.h
+source services/include/dmm/services/system_control.h
+source services/include/dmm/services/tone.h
+source services/include/dmm/services/usb_channel.h
+source services/include/dmm/services/usb_log.h
+
+## menu (release image; number keys open the row at that place)
+menu 1        Channel  [group Channel]  -- Squelch and power of the channel in use
+menu 1.1      Channel > Squelch  [Squelch]  -- Open, or 1 to 5: higher needs a stronger signal
+menu 1.2      Channel > Squelch type  [SquelchMode]  -- Carrier: any signal; CTCSS/DCS: its tone/code
+menu 1.3      Channel > Power  [Power]  -- Transmit power of this channel
+menu 2        Roaming  [group Roaming]  -- Moving between the roaming zone's repeaters
+menu 2.1      Roaming > Automatic  [Roaming]  -- Off: only the Roam key and PTT search
+menu 2.2      Roaming > Status  [RoamStatus]  -- Repeaters heard and their levels; search now
+menu 2.3      Roaming > Roam zone  [RoamZone]  -- The repeaters to move between
+menu 3        GPS  [group Gps]  -- On or off, the fix and the satellite systems
+menu 3.1      GPS > Enabled  [Gps]  -- The GPS receiver on or off
+menu 3.2      GPS > Status  [GpsStatus]  -- Position, satellites and time from the GPS
+menu 3.3      GPS > Satellites  [GpsSystems]  -- Satellite systems used: GPS, GLONASS, BeiDou
+menu 4        APRS  [group Aprs]  -- APRS mode, sending the position, stations heard
+menu 4.1      APRS > APRS mode  [AprsMode]  -- One receiver: APRS mode listens only on APRS
+menu 4.2      APRS > Send now  [AprsSend]  -- Sends the position once, when the channel is free
+menu 4.3      APRS > Auto send  [AprsBeacon]  -- How often the position is sent by itself
+menu 4.4      APRS > Heard  [AprsHeard]  -- Stations heard, newest first; Menu opens one
+menu 5        Display  [group Display]  -- Brightness, light time, help text
+menu 5.1      Display > Brightness  [Backlight]  -- Display brightness
+menu 5.2      Display > Light time  [BacklightTime]  -- How long the light stays on after a key
+menu 5.3      Display > Help text  [MenuHelp]  -- These two lines about the chosen row
+menu 6        Settings  [group Settings]  -- Home, audio, radio, keys, battery, clock, APRS
+menu 6.1      Settings > Home screen  [group Home]  -- What each row of the home screen shows
+menu 6.1.1    Settings > Home screen > Preset  [HomePreset]  -- A whole layout at once; rows can then change
+menu 6.1.2    Settings > Home screen > Top line  [HomeTop]  -- Small line at the top: talkgroup, zone, place
+menu 6.1.3    Settings > Home screen > Clock  [HomeClock]  -- The time at the top right
+menu 6.1.4    Settings > Home screen > Large name  [HomeBig]  -- The large name: channel, contact or zone
+menu 6.1.5    Settings > Home screen > Middle row  [HomeMiddle]  -- Frequency, contact or signal under the name
+menu 6.1.6    Settings > Home screen > Next to power  [HomeBeside]  -- Voltage, volume, signal or none
+menu 6.1.7    Settings > Home screen > Bottom row  [HomeBottom]  -- Details, last caller or GPS position
+menu 6.1.8    Settings > Home screen > Up/Down  [HomeUpDown]  -- Up and Down: next zone, next channel or off
+menu 6.2      Settings > Audio  [group Audio]  -- The microphone gain on DMR and FM
+menu 6.2.1    Settings > Audio > DMR mic gain  [DmrMicGain]  -- Voice level sent on DMR, from the next call
+menu 6.2.2    Settings > Audio > FM mic gain  [FmMicGain]  -- Voice level sent on FM, from the next call
+menu 6.3      Settings > Radio  [group Radio]  -- Frequency offset for a drifted reference
+menu 6.3.1    Settings > Radio > Freq offset  [FrequencyOffset]  -- Shifts every frequency; Up and Down 500 Hz
+menu 6.4      Settings > Keys  [group Keys]  -- What the key lock covers, and auto lock
+menu 6.4.1    Settings > Keys > Lock covers  [KeyLock]  -- What the key lock covers
+menu 6.4.2    Settings > Keys > Auto lock  [AutoLock]  -- Lock the keys after this long without use
+menu 6.5      Settings > Battery  [group Battery]  -- Battery save while the radio is quiet
+menu 6.5.1    Settings > Battery > Battery save  [BatterySave]  -- Sleep between checks for a signal while quiet
+menu 6.6      Settings > Clock  [group Clock]  -- Time zone, local or UTC, and calibration
+menu 6.6.1    Settings > Clock > Time zone  [TimeZone]  -- Local time's offset from UTC
+menu 6.6.2    Settings > Clock > Shown as  [ClockShown]  -- Home screen time: local, or UTC with a Z
+menu 6.6.3    Settings > Clock > Calibrate  [ClockCalibration]  -- Times the clock against GPS and corrects its rate
+menu 6.7      Settings > APRS  [group AprsSettings]  -- Send power, and packets on the speaker
+menu 6.7.1    Settings > APRS > Send power  [AprsPower]  -- Transmit power for sending the position
+menu 6.7.2    Settings > APRS > Hear packets  [AprsAudible]  -- In APRS mode: packets heard on the speaker
+menu 7        Tools  [group Tools]  -- Codeplug, activity, the log and the version
+menu-variant [DMM_KEY_TEST] Tools: Codeplug, Activity, Log, KeyTest, Version
+menu 7.1      Tools > Codeplug  [group Codeplug]  -- Every record and value of the codeplug, edited
+menu 7.1.1    Tools > Codeplug > Channels  [PlugChannels]  -- Every channel: names, frequencies, DMR, tones
+menu 7.1.2    Tools > Codeplug > Zones  [PlugZones]  -- Zone names
+menu 7.1.3    Tools > Codeplug > Contacts  [PlugContacts]  -- Contact names and numbers
+menu 7.1.4    Tools > Codeplug > RX groups  [PlugGroupLists]  -- Receive group lists
+menu 7.1.5    Tools > Codeplug > Repeaters  [PlugRepeaters]  -- The roaming zones' repeaters
+menu 7.1.6    Tools > Codeplug > Roam zones  [PlugRoamZones]  -- Roaming zone names
+menu 7.1.7    Tools > Codeplug > Radio IDs  [PlugRadioIds]  -- The radio's own DMR IDs
+menu 7.1.8    Tools > Codeplug > Settings  [PlugSettings]  -- The radio's settings; saving restarts it
+menu 7.1.9    Tools > Codeplug > More settings  [PlugMoreSettings]  -- Further settings: GPS; saving restarts it
+menu 7.1.10   Tools > Codeplug > APRS  [PlugAprs]  -- APRS station and beacon
+menu 7.1.11   Tools > Codeplug > APRS text  [PlugAprsText]  -- The text sent with the position
+menu 7.2      Tools > Activity  [Activity]  -- Calls, roaming moves and GPS fixes, newest first
+menu 7.3      Tools > Log  [Log]  -- The radio's log; hold Exit for the next screen
+menu 7.4      Tools > Version  [Version]  -- The firmware's version and time since start
+menu-unlisted KeyTest  Key test  -- Shows each key pressed; hold Exit for the next
+menu-kind Activity Screen
+menu-kind AprsAudible Value
+menu-kind AprsBeacon Value
+menu-kind AprsHeard Screen
+menu-kind AprsMode Value
+menu-kind AprsPower Value
+menu-kind AprsSend Action
+menu-kind AutoLock Value
+menu-kind Backlight Value
+menu-kind BacklightTime Value
+menu-kind BatterySave Value
+menu-kind ClockCalibration Value
+menu-kind ClockShown Value
+menu-kind DmrMicGain Value
+menu-kind FmMicGain Value
+menu-kind FrequencyOffset Value
+menu-kind Gps Value
+menu-kind GpsStatus Screen
+menu-kind GpsSystems Value
+menu-kind HomeBeside Value
+menu-kind HomeBig Value
+menu-kind HomeBottom Value
+menu-kind HomeClock Value
+menu-kind HomeMiddle Value
+menu-kind HomePreset Value
+menu-kind HomeTop Value
+menu-kind HomeUpDown Value
+menu-kind KeyLock Value
+menu-kind KeyTest Screen
+menu-kind Log Screen
+menu-kind MenuHelp Value
+menu-kind PlugAprs Screen
+menu-kind PlugAprsText Screen
+menu-kind PlugChannels Screen
+menu-kind PlugContacts Screen
+menu-kind PlugGroupLists Screen
+menu-kind PlugMoreSettings Screen
+menu-kind PlugRadioIds Screen
+menu-kind PlugRepeaters Screen
+menu-kind PlugRoamZones Screen
+menu-kind PlugSettings Screen
+menu-kind PlugZones Screen
+menu-kind Power Value
+menu-kind RoamStatus Screen
+menu-kind RoamZone Value
+menu-kind Roaming Value
+menu-kind Squelch Value
+menu-kind SquelchMode Value
+menu-kind TimeZone Value
+menu-kind Version Info
+
+## views
+view Start  -- name and version while the radio starts
+view TestPattern
+view Standby  -- the radio's main screen
+view ZonePicker  -- choosing a zone
+view RoamStatus  -- what roaming knows, refreshed each second
+view Menu  -- the menu's lists and value screens
+view Gps  -- the GPS receiver's state and fix, from the menu
+view Heard  -- the APRS stations heard, from the menu
+view Station  -- one heard station
+view Activity  -- what happened lately, from the menu
+view Codeplug  -- the codeplug editor's screens
+view Log
+view KeyTest
+view Message
+
+## key hints
+hint menu.cpp: "Exit: back"
+hint menu.cpp: "Menu: change   Exit: back"
+hint menu.cpp: "Menu: open   Exit: back"
+hint menu.cpp: "Menu: send   Exit: back"
+hint menu.cpp: "Menu: set   Exit: back"
+hint menu.cpp: "Up and Down: next zone, next channel or off"
+hint modeKeys: <Menu>  <Front2> Heard  <Ptt> Beacon
+hint plug_screens.cpp: "#: ABC *: del Menu: set"
+hint plug_screens.cpp: "#: abc *: del Menu: set"
+hint plug_screens.cpp: "*: delete a digit"
+hint plug_screens.cpp: "0-9  *: delete  Menu: set"
+hint plug_screens.cpp: ": page Exit: done"
+hint plug_screens.cpp: "Menu: edit "
+hint plug_screens.cpp: "Menu: open   Exit: back"
+hint plug_screens.cpp: "Menu: pick  #: none  Exit: back"
+hint plug_screens.cpp: "Menu: save  Exit: edit  #: drop"
+hint plug_screens.cpp: "Menu: set   Exit: back"
+hint quickKeys: <Menu>  <Front1> Zone  <Front2> Log  <Hash> 
+hint standby.cpp: "Exit: back"
+hint standby.cpp: "Menu: tune  Exit: cancel"
+hint ui.cpp: "Exit: back"
+hint ui.cpp: "Menu: open   Exit: back"
+hint ui.cpp: "Menu: search   Exit: back"
+hint ui.cpp: "Menu: use   Exit: back"
+hint ui.cpp: "Up/Down: page   Exit: back"
+
+## key handling
+key ui.cpp: channelKey :: if view == View::Menu  ->  const bool digit = key >= Key::Digit1 && key <= Key::Digit9; if ((step && (key == Key::Up || key == Key::Down)) || (press && (key == Key::Menu || key == Key::Exit || di...
+key ui.cpp: channelKey :: if view == View::RoamStatus  ->  if (step && (key == Key::Up || key == Key::Down)) {...} else if (press && key == Key::Menu && zonePicker.ch...
+key ui.cpp: channelKey :: if view == View::Heard  ->  if (step && (key == Key::Up || key == Key::Down)) {...} else if (press && key == Key::Menu && heardShownCou...
+key ui.cpp: channelKey :: if view == View::ZonePicker  ->  if (step && (key == Key::Up || key == Key::Down)) {...} else if (press && (key == Key::Menu || key == Key::...
+key ui.cpp: channelKey :: if modeState.on() && view == View::Standby  ->  using Use = services::DedicatedModeState::KeyUse; const Use use = modeState.keyUse(key)
+key ui.cpp: channelKey :: if press && heard.shown  ->  heard.shown = false; redrawView()
+key ui.cpp: channelKey :: if step && (key == Key::Up || key == Key::Down)  ->  const int dir = key == Key::Up ? 1 : -1; if (homeUpDown == services::HomeUpDown::Channel) {...} else if (homeUpDown == services::HomeUpDown::Zone &&...
+key ui.cpp: channelKey :: if press && key >= Key::Digit0 && key <= Key::Digit9  ->  if (entryLength < EntryDigits) {...} if (entryLength == EntryDigits) {...} else {...}
+key ui.cpp: channelKey :: if press && key == Key::Menu && entryLength > 0  ->  tuneEntry()
+key ui.cpp: channelKey :: if press && key == Key::Menu  ->  menuNav.open(); show(View::Menu)
+key ui.cpp: channelKey :: if press && key == Key::Exit && entryLength > 0  ->  entryLength = 0; redrawView()
+key ui.cpp: channelKey :: if press && key == Key::Hash  ->  entryLength = 0; if (channels->vfoMode()) {...} else {...} useChannel()
+key ui.cpp: channelKey :: if press && key == Key::Front1  ->  entryLength = 0; openZonePicker()
+key ui.cpp: channelKey :: if press && key == Key::Front2  ->  entryLength = 0; activityFromMenu = false
+key ui.cpp: channelKey > if modeState.on() && view == View::Standby :: if use == Use::List && step  ->  openHeard({...}, true); return
+key ui.cpp: channelKey > if modeState.on() && view == View::Standby :: if use == Use::Refused  ->  if (press) {...} return
+key ui.cpp: channelKey > if modeState.on() && view == View::Standby :: if press && key == Key::Menu  ->  menuNav.open(menu::Group::Aprs); show(View::Menu)
+key ui.cpp: channelKey > if modeState.on() && view == View::Standby :: if use != Use::Usual  ->  return
+key ui.cpp: channelKey > if modeState.on() && view == View::Standby > if use == Use::Refused :: if press  ->  const char *name = services::modeName(modeState.mode()); log::info("ui") << "key " << services::keyName(key) << " refused in " << name << " mode"
+key ui.cpp: channelKey > if press && heard.shown :: if key == Key::Exit  ->  return
+key ui.cpp: channelKey > if press && key == Key::Hash :: if channels->vfoMode()  ->  channels->memoryMode()
+key ui.cpp: channelKey > if press && key >= Key::Digit0 && key <= Key::Digit9 :: if entryLength < EntryDigits  ->  entry[entryLength++] = static_cast<char>('0' + static_cast<int>(key) - static_cast<int>(Key::Digit0))
+key ui.cpp: channelKey > if press && key >= Key::Digit0 && key <= Key::Digit9 :: if entryLength == EntryDigits  ->  tuneEntry()
+key ui.cpp: channelKey > if step && (key == Key::Up || key == Key::Down) :: if homeUpDown == services::HomeUpDown::Channel  ->  stepChannel(dir)
+key ui.cpp: channelKey > if step && (key == Key::Up || key == Key::Down) :: if homeUpDown == services::HomeUpDown::Zone && !channels->vfoMode()  ->  entryLength = 0; const bool ok = channels->stepZone(dir)
+key ui.cpp: channelKey > if view == View::Heard :: if step && (key == Key::Up || key == Key::Down)  ->  zonePicker.move(key == Key::Up ? -1 : 1); zonePicker.draw(d, listHint())
+key ui.cpp: channelKey > if view == View::Heard :: if press && key == Key::Menu && heardShownCount > 0  ->  stationShown = std::min<std::size_t>(zonePicker.chosen(), heardShownCount - 1); show(View::Station)
+key ui.cpp: channelKey > if view == View::Heard :: if press && key == Key::Exit  ->  show(heardFromHome ? View::Standby : View::Menu)
+key ui.cpp: channelKey > if view == View::Menu :: if (step && (key == Key::Up || key == Key::Down)) || (press && (key == Key::Menu || key == Key::Exit || digit))  ->  menuStep(menuNav.press(key))
+key ui.cpp: channelKey > if view == View::RoamStatus :: if step && (key == Key::Up || key == Key::Down)  ->  zonePicker.move(key == Key::Up ? -1 : 1); zonePicker.draw(d, listHint())
+key ui.cpp: channelKey > if view == View::RoamStatus :: if press && key == Key::Menu && zonePicker.chosen() == SearchNowRow  ->  radio::post(radio::RoamNow{...})
+key ui.cpp: channelKey > if view == View::RoamStatus :: if press && key == Key::Exit  ->  show(View::Menu)
+key ui.cpp: channelKey > if view == View::ZonePicker :: if step && (key == Key::Up || key == Key::Down)  ->  zonePicker.move(key == Key::Up ? -1 : 1); zonePicker.draw(d, listHint())
+key ui.cpp: channelKey > if view == View::ZonePicker :: if press && (key == Key::Menu || key == Key::Front1)  ->  channels->selectZone(zonePicker.chosen()); show(View::Standby)
+key ui.cpp: channelKey > if view == View::ZonePicker :: if press && key == Key::Exit  ->  show(View::Standby)
+key ui.cpp: on EncoderClicks :: if !hardwareUp()  ->  refuseNotReady(true); return
+key ui.cpp: on EncoderClicks :: if v != Verdict::Pass  ->  onLockVerdict(v); return
+key ui.cpp: on EncoderClicks :: if HasKeyTest  ->  keyTest.setClicks(c.clicks)
+key ui.cpp: on EncoderClicks :: if channels != nullptr && moved != 0  ->  if (view == View::Menu) {...} else if (view == View::Codeplug) {...} else if (isList(view)) {...} else if (...
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if view == View::Menu  ->  menuStep(menuNav.turn(moved))
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if view == View::Codeplug  ->  plugStep(plugScreens->knob(static_cast<int>(moved)))
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if isList(view)  ->  zonePicker.move(moved); zonePicker.draw(d, listHint())
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if view == View::Standby && modeState.on()  ->  openHeard({...}, true)
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if view == View::Activity  ->  activityPage = ((activityPage + moved) % ActivityPages + ActivityPages) % ActivityPages; drawActivity()
+key ui.cpp: on EncoderClicks > if channels != nullptr && moved != 0 :: if view == View::Standby  ->  stepChannel(moved)
+key ui.cpp: on KeyEvent :: if !hardwareUp() && !(e.key == Key::Ptt && e.type == Type::Release)  ->  refuseNotReady(e.type == Type::Press); return
+key ui.cpp: on KeyEvent :: if e.key == Key::Ptt  ->  if (e.type == Type::Press || e.type == Type::Release) {...} return
+key ui.cpp: on KeyEvent :: if v != Verdict::Pass  ->  if (e.type != Type::Repeat) {...} return
+key ui.cpp: on KeyEvent :: if e.type == Type::Press  ->  audio::post(audio::Beep{...})
+key ui.cpp: on KeyEvent :: if e.key == Key::Exit && e.type == Type::LongPress  ->  entryLength = 0; show(nextView())
+key ui.cpp: on KeyEvent :: if e.key >= Key::Side1 && e.key <= Key::Side3  ->  if (channels != nullptr) {...} return
+key ui.cpp: on KeyEvent :: if view == View::Gps  ->  if (e.type == Type::Press && (e.key == Key::Exit || e.key == Key::Menu)) {...} return
+key ui.cpp: on KeyEvent :: if view == View::Codeplug  ->  plugStep(plugScreens->key(e.key, e.type == Type::Press, e.type == Type::Press || e.type == Type::Repeat)); return
+key ui.cpp: on KeyEvent :: if view == View::Station  ->  const bool step = e.type == Type::Press || e.type == Type::Repeat; if (step && e.key == Key::Up && stationShown > 0) {...} else if (step && e.key == Key::Down && stationShown...
+key ui.cpp: on KeyEvent :: if view == View::Activity  ->  const bool step = e.type == Type::Press || e.type == Type::Repeat; if (step && (e.key == Key::Up || e.key == Key::Down)) {...} else if (e.type == Type::Press && (e.key == Key...
+key ui.cpp: on KeyEvent :: if channels != nullptr && (view == View::Standby || isList(view))  ->  channelKey(e.key, e.type)
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt :: if e.type == Type::Press || e.type == Type::Release  ->  const bool down = e.type == Type::Press; const Verdict v = keyLock.ptt(down, lockContext())
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt > if e.type == Type::Press || e.type == Type::Release :: if v == Verdict::Pass && use == Use::Action  ->  if (down) {...}
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt > if e.type == Type::Press || e.type == Type::Release :: if v == Verdict::Pass && use == Use::Refused  ->  if (down) {...}
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt > if e.type == Type::Press || e.type == Type::Release :: if v == Verdict::Pass  ->  radio::post(radio::Ptt{...})
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt > if e.type == Type::Press || e.type == Type::Release > if v == Verdict::Pass && use == Use::Action :: if down  ->  log::info("ui") << "PTT: beacon"; aprs::post(aprs::BeaconNow{...})
+key ui.cpp: on KeyEvent > if e.key == Key::Ptt > if e.type == Type::Press || e.type == Type::Release > if v == Verdict::Pass && use == Use::Refused :: if down  ->  notice("Mode is on")
+key ui.cpp: on KeyEvent > if e.key >= Key::Side1 && e.key <= Key::Side3 :: if channels != nullptr  ->  sideKey(e.key, e.type)
+key ui.cpp: on KeyEvent > if v != Verdict::Pass :: if e.type != Type::Repeat  ->  onLockVerdict(v)
+key ui.cpp: on KeyEvent > if view == View::Activity :: if step && (e.key == Key::Up || e.key == Key::Down)  ->  activityPage = (activityPage + (e.key == Key::Up ? ActivityPages - 1 : 1)) % ActivityPages; drawActivity()
+key ui.cpp: on KeyEvent > if view == View::Activity :: if e.type == Type::Press && (e.key == Key::Exit || e.key == Key::Menu || e.key == Key::Front2)  ->  show(activityFromMenu && e.key != Key::Front2 ? View::Menu : View::Standby)
+key ui.cpp: on KeyEvent > if view == View::Gps :: if e.type == Type::Press && (e.key == Key::Exit || e.key == Key::Menu)  ->  show(View::Menu)
+key ui.cpp: on KeyEvent > if view == View::Station :: if step && e.key == Key::Up && stationShown > 0  ->  --stationShown; redrawView()
+key ui.cpp: on KeyEvent > if view == View::Station :: if step && e.key == Key::Down && stationShown + 1 < heardShownCount  ->  ++stationShown; redrawView()
+key ui.cpp: on KeyEvent > if view == View::Station :: if e.type == Type::Press && (e.key == Key::Exit || e.key == Key::Menu)  ->  reopenHeard()
+key ui.cpp: sideKey :: if type == Type::Press  ->  sideLongDone[k] = false; f = sideLong[k] == services::KeyFunction::None ? sideShort[k] : services::KeyFunction::None
+key ui.cpp: sideKey :: if type == Type::LongPress  ->  sideLongDone[k] = true; f = sideLong[k]
+key ui.cpp: sideKey :: if type == Type::Release && sideLong[k] != services::KeyFunction::None && !sideLongDone[k]  ->  f = sideShort[k]
+key ui.cpp: sideKey :: if f == services::KeyFunction::Roam  ->  radio::post(radio::RoamNow{...})
+key menu.cpp: Navigator::press :: if key >= Key::Digit1 && key <= Key::Digit9 && !m_choosing  ->  const auto at = static_cast<std::size_t>(key) - static_cast<std::size_t>(Key::Digit1); if (at >= groupInfo().rows.size()) {...} m_rows[static_cast<std::size_t>(m_group)] = static_cast<std::uint8...
+key menu.cpp: Navigator::press switch :: case Key::Up, Key::Down  ->  const int up = m_choosing && style() == Style::Spinner ? 1 : -1; const int by = m_choosing && m_choices.coa...
+key menu.cpp: Navigator::press switch :: case Key::Menu  ->  return select();
+key menu.cpp: Navigator::press switch :: case Key::Exit  ->  return back();
+
+## dedicated mode keys
+mode-key Down -> KeyUse::List
+mode-key Front1 -> KeyUse::Refused
+mode-key Front2 -> KeyUse::List
+mode-key Hash -> KeyUse::Refused
+mode-key Ptt -> m_mode == DedicatedMode::Aprs ? KeyUse::Action : KeyUse::Refused
+mode-key Up -> KeyUse::List
+mode-key key >= Key::Digit0 && key <= Key::Digit9 -> KeyUse::Refused
+mode-key knob -> on() ? KeyUse::List : KeyUse::Usual
+
+## activity pages
+activity ActivityPages = 2
+activity page frame: calls ? "Calls" : "System", note.view(), "Up/Down: page Exit: back"
+activity event CallIn  -- a: caller ID, b: talkgroup or private target, value: seconds; group: talkgroup call
+activity event CallOut  -- a: 0 DMR, 1 FM; b: talkgroup or private target, or kHz on FM; value: seconds
+activity event RoamMove  -- a: the repeater's place in the roaming zone, from 1
+activity event RoamLost  -- a: the repeater's place in the roaming zone, from 1
+activity event AprsBeacon  -- a beacon went out
+activity event GpsFix  -- the receiver has a position
+activity event GpsLost  -- the receiver lost it
+
+## console
+console-help app.cpp clock: time
+console-help app.cpp clock: time cal <min> (0 stops)
+console-help app.cpp clock: time cal reset
+console-help app.cpp clock: time set YYYY-MM-DD HH:MM:SS (UTC)
+console-help app.cpp codeplug: plug peek <addr> [count]
+console-help app.cpp codeplug: plug poke <addr> <byte>... (hex)
+console-help app.cpp codeplug: prog watch on|off
+console-help app.cpp commands: autooff <min>
+console-help app.cpp commands: battery
+console-help app.cpp commands: bb
+console-help app.cpp commands: bb restart
+console-help app.cpp commands: bbtone <hz> <ms>
+console-help app.cpp commands: beep <hz> <ms>
+console-help app.cpp commands: dmr id <id>
+console-help app.cpp commands: dmr level on|off
+console-help app.cpp commands: dmr rx <kHz> <colour code> <slot 1|2, 0 = both direct>
+console-help app.cpp commands: dmr tg off
+console-help app.cpp commands: dmr tg|pc <id>
+console-help app.cpp commands: fault
+console-help app.cpp commands: fm off
+console-help app.cpp commands: fm offset <+-Hz>
+console-help app.cpp commands: fm power low|mid|high|turbo
+console-help app.cpp commands: fm rx|rxw <kHz[.ddd]> (12.5|25 kHz)
+console-help app.cpp commands: fm sq 0-5
+console-help app.cpp commands: fm status
+console-help app.cpp commands: fm tone tx|rx off|<0.1 Hz>|d<octal>[n|i]
+console-help app.cpp commands: fm tot <s>
+console-help app.cpp commands: fm tx <kHz>|off
+console-help app.cpp commands: fm txaudio both|bb|direct
+console-help app.cpp commands: hang
+console-help app.cpp commands: help
+console-help app.cpp commands: keytest
+console-help app.cpp commands: light 0-5
+console-help app.cpp commands: light time <s>
+console-help app.cpp commands: lock
+console-help app.cpp commands: lock auto <s>
+console-help app.cpp commands: lock set knob|keypad|side|forced on|off
+console-help app.cpp commands: lock status
+console-help app.cpp commands: log debug on|off
+console-help app.cpp commands: logview
+console-help app.cpp commands: mic gain [dmr 0-30|codeplug, fm 0-24|codeplug] (dB, kept)
+console-help app.cpp commands: mic on|off
+console-help app.cpp commands: panel on|off
+console-help app.cpp commands: pattern
+console-help app.cpp commands: peek <hex addr>
+console-help app.cpp commands: ptt <100-10000 ms>
+console-help app.cpp commands: restart
+console-help app.cpp commands: roam
+console-help app.cpp commands: roam auto on|off
+console-help app.cpp commands: roam now
+console-help app.cpp commands: rx on|off
+console-help app.cpp commands: save [0-2]
+console-help app.cpp commands: settings
+console-help app.cpp commands: storage
+console-help app.cpp commands: unlock
+console-help app.cpp debug: channel [n]
+console-help app.cpp debug: roam forget
+console-help app.cpp debug: roam use <n>
+console-help app.cpp debug: zone <n> [channel]
+console-help app.cpp gps: gps
+console-help app.cpp gps: gps fake <lat> <lon> (10^-4 degrees, south and west negative)
+console-help app.cpp gps: gps need <s>
+console-help app.cpp gps: gps on|off
+console-help app.cpp gps: gps raw on|off
+console-help app.cpp tests: key <name> [long]
+console-help app.cpp tests: knob <steps>
+console-help app.cpp tests: screen shot|text|on|off|watch <s>
+console-help aprs.cpp aprs
+console-help aprs.cpp aprs every <s> (0 = off)
+console-help aprs.cpp aprs lead <ms>
+console-help aprs.cpp aprs level <%>
+console-help aprs.cpp aprs mode on|off
+console-help aprs.cpp aprs rx
+console-help aprs.cpp aprs rx decode on|off|any
+console-help aprs.cpp aprs rx repair on|off
+console-help aprs.cpp aprs send [here]
+console-help casic_receiver.cpp gps query
+console-help casic_receiver.cpp gps restart hot|warm|cold|factory
+console-help casic_receiver.cpp gps send <sentence>
+console-help rda1846_transceiver.cpp fm <reg> [value] (hex)
+console-help rda1846_transceiver.cpp fm sweep
+console-help rda1846_transceiver.cpp fm tune <value>|auto
+console-help sct3258_baseband.cpp bb codec <page> <reg> <value>
+console-help sct3258_baseband.cpp bb packet <type> <bytes> (hex)
+console-help sct3258_baseband.cpp bb txtest <ms> (no RF)
+console-parse app.cpp keyCommand: "long"
+console-parse app.cpp knobCommand: "-"
+console-parse app.cpp loaderCommand: "loader confirm"
+console-parse app.cpp loaderCommand: "loader rollback"
+console-parse app.cpp loaderCommand: "loader status"
+console-parse app.cpp loaderCommand: "loader"
+console-parse app.cpp radioCommand: "bb "
+console-parse app.cpp radioCommand: "bb restart"
+console-parse app.cpp radioCommand: "bb"
+console-parse app.cpp radioCommand: "bbtone "
+console-parse app.cpp radioCommand: "beep "
+console-parse app.cpp radioCommand: "channel "
+console-parse app.cpp radioCommand: "channel"
+console-parse app.cpp radioCommand: "dmr id "
+console-parse app.cpp radioCommand: "dmr pc "
+console-parse app.cpp radioCommand: "dmr tg "
+console-parse app.cpp radioCommand: "dmr tg off"
+console-parse app.cpp radioCommand: "fm "
+console-parse app.cpp radioCommand: "fm off"
+console-parse app.cpp radioCommand: "fm offset "
+console-parse app.cpp radioCommand: "fm rx "
+console-parse app.cpp radioCommand: "fm rxw "
+console-parse app.cpp radioCommand: "fm sq "
+console-parse app.cpp radioCommand: "fm status"
+console-parse app.cpp radioCommand: "fm tot "
+console-parse app.cpp radioCommand: "fm tx "
+console-parse app.cpp radioCommand: "fm tx off"
+console-parse app.cpp radioCommand: "fm txaudio bb"
+console-parse app.cpp radioCommand: "fm txaudio both"
+console-parse app.cpp radioCommand: "fm txaudio direct"
+console-parse app.cpp radioCommand: "lock auto "
+console-parse app.cpp radioCommand: "lock status"
+console-parse app.cpp radioCommand: "lock"
+console-parse app.cpp radioCommand: "mic gain dmr "
+console-parse app.cpp radioCommand: "mic gain dmr codeplug"
+console-parse app.cpp radioCommand: "mic gain fm "
+console-parse app.cpp radioCommand: "mic gain fm codeplug"
+console-parse app.cpp radioCommand: "mic gain"
+console-parse app.cpp radioCommand: "mic off"
+console-parse app.cpp radioCommand: "mic on"
+console-parse app.cpp radioCommand: "plug "
+console-parse app.cpp radioCommand: "prog "
+console-parse app.cpp radioCommand: "ptt "
+console-parse app.cpp radioCommand: "roam auto off"
+console-parse app.cpp radioCommand: "roam auto on"
+console-parse app.cpp radioCommand: "roam forget"
+console-parse app.cpp radioCommand: "roam now"
+console-parse app.cpp radioCommand: "roam use "
+console-parse app.cpp radioCommand: "roam"
+console-parse app.cpp radioCommand: "rx off"
+console-parse app.cpp radioCommand: "rx on"
+console-parse app.cpp radioCommand: "save "
+console-parse app.cpp radioCommand: "save"
+console-parse app.cpp radioCommand: "unlock"
+console-parse app.cpp radioCommand: "zone "
+console-parse app.cpp runCommand: "autooff "
+console-parse app.cpp runCommand: "battery"
+console-parse app.cpp runCommand: "board "
+console-parse app.cpp runCommand: "dmr level off"
+console-parse app.cpp runCommand: "dmr level on"
+console-parse app.cpp runCommand: "fault"
+console-parse app.cpp runCommand: "gps "
+console-parse app.cpp runCommand: "gps need "
+console-parse app.cpp runCommand: "gps off"
+console-parse app.cpp runCommand: "gps on"
+console-parse app.cpp runCommand: "gps raw off"
+console-parse app.cpp runCommand: "gps raw on"
+console-parse app.cpp runCommand: "gps"
+console-parse app.cpp runCommand: "hang"
+console-parse app.cpp runCommand: "help"
+console-parse app.cpp runCommand: "key "
+console-parse app.cpp runCommand: "keytest"
+console-parse app.cpp runCommand: "knob "
+console-parse app.cpp runCommand: "light "
+console-parse app.cpp runCommand: "light time "
+console-parse app.cpp runCommand: "loader "
+console-parse app.cpp runCommand: "loader"
+console-parse app.cpp runCommand: "log debug off"
+console-parse app.cpp runCommand: "log debug on"
+console-parse app.cpp runCommand: "logview"
+console-parse app.cpp runCommand: "panel off"
+console-parse app.cpp runCommand: "panel on"
+console-parse app.cpp runCommand: "pattern"
+console-parse app.cpp runCommand: "peek "
+console-parse app.cpp runCommand: "restart"
+console-parse app.cpp runCommand: "screen "
+console-parse app.cpp runCommand: "settings"
+console-parse app.cpp runCommand: "storage"
+console-parse app.cpp runCommand: "time cal "
+console-parse app.cpp runCommand: "time cal reset"
+console-parse app.cpp runCommand: "time set "
+console-parse app.cpp runCommand: "time"
+console-parse app.cpp screenCommand: "off"
+console-parse app.cpp screenCommand: "on"
+console-parse app.cpp screenCommand: "shot"
+console-parse app.cpp screenCommand: "text"
+console-parse app.cpp screenCommand: "watch "
+console-parse app.cpp toneCommand: "off"
+console-parse app.cpp toneCommand: "tx"
+console-parse aprs.cpp runCommand: "any"
+console-parse aprs.cpp runCommand: "aprs "
+console-parse aprs.cpp runCommand: "aprs"
+console-parse aprs.cpp runCommand: "decode"
+console-parse aprs.cpp runCommand: "every"
+console-parse aprs.cpp runCommand: "here"
+console-parse aprs.cpp runCommand: "lead"
+console-parse aprs.cpp runCommand: "level"
+console-parse aprs.cpp runCommand: "mode"
+console-parse aprs.cpp runCommand: "off"
+console-parse aprs.cpp runCommand: "on"
+console-parse aprs.cpp runCommand: "repair"
+console-parse aprs.cpp runCommand: "rx"
+console-parse aprs.cpp runCommand: "send"
+console-parse casic_receiver.cpp CasicReceiver::debugCommand: "query"
+console-parse casic_receiver.cpp CasicReceiver::debugCommand: "send "
+console-parse d878uv2_plug_editor.cpp D878Uv2PlugEditor::debugCommand: "peek "
+console-parse d878uv2_plug_editor.cpp D878Uv2PlugEditor::debugCommand: "poke "
+console-parse d878uv2_programming.cpp D878Uv2Programming::debugCommand: "watch off"
+console-parse d878uv2_programming.cpp D878Uv2Programming::debugCommand: "watch on"
+console-parse rda1846_transceiver.cpp Rda1846Transceiver::debugCommand: "auto"
+console-parse rda1846_transceiver.cpp Rda1846Transceiver::debugCommand: "sweep"
+console-parse rda1846_transceiver.cpp Rda1846Transceiver::debugCommand: "tune "
+console-parse sct3258_baseband.cpp Sct3258Baseband::debugCommand: "codec"
+console-parse sct3258_baseband.cpp Sct3258Baseband::debugCommand: "packet"
+console-parse sct3258_baseband.cpp Sct3258Baseband::debugCommand: "txtest"
+
+## preferences record
+prefs d878uv2_preferences.cpp: mark DMMR
+prefs record byte   4: VersionAt
+prefs record byte   5: LengthAt
+prefs record byte   6: FieldsAt
+prefs record byte   6: HomeTopAt
+prefs record byte   7: HomeClockAt
+prefs record byte   8: HomeBigAt
+prefs record byte   9: HomeMiddleAt
+prefs record byte  10: HomeBesideAt
+prefs record byte  11: HomeBottomAt
+prefs record byte  12: MenuHelpAt
+prefs record byte  13: HomeUpDownAt
+prefs record byte  14: DmrMicGainAt
+prefs record byte  15: FmMicGainAt
+prefs record byte  16: FrequencyOffsetAt
+prefs record byte  18: ModeAt
+prefs record byte  19: AprsAudibleAt
+prefs record byte  20: FieldsEnd
+prefs record byte  70: ClockUtcAt
+prefs record byte  70: ForkFieldsAt
+prefs record byte  86: ForkFieldsEnd
+prefs record byte 124: CrcAt
+prefs PreferencesRecordBytes = 128
+prefs PreferencesFieldBytes = 118
+prefs field HomeLayout home
+prefs field bool menuHelp = true
+prefs field HomeUpDown upDown = HomeUpDown::Zone
+prefs field std::optional<std::uint8_t> dmrMicGainDb
+prefs field std::optional<std::uint8_t> fmMicGainDb
+prefs field std::int16_t frequencyOffsetHz = 0
+prefs field DedicatedMode mode = DedicatedMode::Off
+prefs field bool aprsAudible = false
+prefs field bool clockUtc = false
