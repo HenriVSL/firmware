@@ -53,11 +53,13 @@ without it).
   fork's default applies (next section).
 - Docs `docs/frequency-offset.md`, checklist `frequency-offset.md`.
 
-## +2 kHz default offset
+## +2 kHz default offset (removed in 0.26.0-6HL-11)
 
-One commit (f5ebf652): `DefaultFrequencyOffsetHz` = +2000 for this
-radio. Since 2026-12-12 the record itself holds +2000 Hz, so the branch
-can be dropped; keep it out of anything for upstream.
+`fork/offset-2khz` made +2000 Hz the default offset for Henri's radio. It
+was reverted on `oh6hl-main` in 6HL-11 (25a33ccc), so builds fit any radio
+(default 0 Hz); Henri's radio keeps +2000 Hz in its preferences record,
+set with the web codeplug editor (Radio tab) or Menu > Settings > Radio >
+Frequency offset.
 
 ## Loader and SCT3258 boot slot
 
