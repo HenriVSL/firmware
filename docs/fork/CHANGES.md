@@ -7,11 +7,12 @@ try list is `docs/hw-tests/v<ver>-6HL-<N>.md` (on `fork/base2` since
 
 | Build | Date | Commit | Base |
 | --- | --- | --- | --- |
+| 0.26.0-6HL-10 | 2026-12-12, on the radio as a trial | 24bd57fe (tag `v0.26.0-6HL-10` once confirmed) | upstream 0.26.0 |
 | 0.26.0-6HL-9 | 2026-12-10, on the radio 2026-12-12 | fe0dfdca (tag `v0.26.0-6HL-9`) | upstream 0.26.0 |
-| 0.25.0-6HL-8 | 2026-11-16 | 596f35aa (image built at f5239d77, + try list); **no tag, no branch: only in the reflog** | upstream 0.25.0 (5dec1c0e) |
+| 0.25.0-6HL-8 | 2026-11-16 | 596f35aa, tag `v0.25.0-6HL-8` (image built at f5239d77, tag `v0.25.0-6HL-8-image`; tagged 2026-12-12) | upstream 0.25.0 (5dec1c0e) |
 | 0.25.0-6HL-7-pr56 | 2026-11-07 | `test/oh6hl-pr56` 1886e94d | 0.25.0 + PR #56 |
 | 0.24.0-6HL-7 | 2026-11-03 | 56e084b7 (tag `v0.24.0-6HL-7`) | upstream 0.24.0 |
-| 0.24.0-6HL-1 … 6HL-6 | 2026-11-01 | 6HL-6: 78c6e5ec (in `test/rtty-2`, tag `archive/test/mem-diet-oh6hl`); 6HL-5: d0dddd98 (`archive/oh6hl-main-2026-11-03`) | `fork/base` on 0.24.0 |
+| 0.24.0-6HL-1 … 6HL-6 | 2026-11-01 | 6HL-6: 78c6e5ec (tag `v0.24.0-6HL-6`); 6HL-5: d0dddd98 (`archive/oh6hl-main-2026-11-03`) | `fork/base` on 0.24.0 |
 | 0.20.3-6HL-13 … 25 (trials) | 2026-10-30/31 | `trial` (6HL-25: `archive/trial-6HL-25` 81fcea8c) | 0.20.3 |
 | 0.20.3-6HL-1 … 11 | 2026-10-29 | tags `v0.20.3-6HL-1,2,6,7,9,10,11` | 0.20.3 |
 | 0.18.0-6HL-1 … 6 | 2026-10-26/28 | tags `v0.18.0-6HL-1` … `6` | 0.18.0 |
@@ -20,6 +21,21 @@ Not fork releases: `review-1` … `review-7`, `review-aprs` (upstream
 review images, version without -6HL), `0.22.0-PR-1` … `5` (previews of
 upstream with the open PRs, branch `pr-preview`), `rtty-2`/`rtty-3`
 (0.24.0-6HL-6-rtty, `feat/rtty` on 6HL-6), `mem-diet`, `loader-test`.
+
+## 0.26.0-6HL-10
+
+The first build under the new model (`oh6hl-main` as a normal branch,
+`README.md`). 6HL-9 plus one restored feature:
+
+- **Home P2 opens the activity pages again** (calls, system), as up to
+  0.24.0-6HL-6; the hint reads `P2 Log`. Exit or P2 goes back home; from
+  Tools > Activity, Exit goes back to the menu (the 6HL-8 behaviour of the
+  dropped b3b3cbdd). P2 no longer opens the Channel menu (still under
+  Menu > Channel). From `feat/activity` 2e32a15c.
+- Inventory diff against 6HL-9: only the hint text, the home P2 key and
+  the keys on the activity pages changed.
+- Try list: `docs/hw-tests/v0.26.0-6HL-10.md`. These records joined
+  `oh6hl-main` in the same build.
 
 ## 0.26.0-6HL-9
 
