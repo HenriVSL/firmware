@@ -477,6 +477,9 @@ services::EventLog<LogRows> systemLog;
 // The activity page open: 0 calls, 1 system.
 constexpr int ActivityPages = 2;
 int activityPage = 0;
+// The activity pages were opened from the menu, so Exit goes back there;
+// from the home screen (P2) it goes home.
+bool activityFromMenu = false;
 // The roaming repeater last logged as moved to, from 0; the uptime of the
 // last fix logged.
 int roamLogged = -1;
@@ -860,7 +863,7 @@ void uiMain(void *)
     lastLightUse = os::nowMs();
     log::info("ui") << "display " << d.width() << " x " << d.height();
 
-    quickKeys << keyText(Key::Menu) << "  " << keyText(Key::Front1) << " Zone  " << keyText(Key::Front2) << " Chan  "
+    quickKeys << keyText(Key::Menu) << "  " << keyText(Key::Front1) << " Zone  " << keyText(Key::Front2) << " Log  "
               << keyText(Key::Hash) << ' ';
 
     // The codeplug: settings, and the channel the radio starts on.
@@ -1588,6 +1591,7 @@ void uiMain(void *)
             show(View::Gps);
             break;
         case menu::Item::Activity:
+            activityFromMenu = true;
             activityPage = 0;
             show(View::Activity);
             break;
@@ -1736,8 +1740,9 @@ void uiMain(void *)
             openZonePicker();
         } else if (press && key == Key::Front2) {
             entryLength = 0;
-            menuNav.open(menu::Group::Channel, true);
-            show(View::Menu);
+            activityFromMenu = false;
+            activityPage = 0;
+            show(View::Activity);
         }
     };
     // A side key's function: on the press when it has no long-press
@@ -1897,8 +1902,10 @@ void uiMain(void *)
                                    if (step && (e.key == Key::Up || e.key == Key::Down)) {
                                        activityPage = (activityPage + (e.key == Key::Up ? ActivityPages - 1 : 1)) % ActivityPages;
                                        drawActivity();
-                                   } else if (e.type == Type::Press && (e.key == Key::Exit || e.key == Key::Menu)) {
-                                       show(View::Menu);
+                                   } else if (e.type == Type::Press &&
+                                       (e.key == Key::Exit || e.key == Key::Menu || e.key == Key::Front2)) {
+                                       // Back to where they were opened; P2 always home.
+                                       show(activityFromMenu && e.key != Key::Front2 ? View::Menu : View::Standby);
                                    }
                                    return;
                                }
